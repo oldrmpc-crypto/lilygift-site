@@ -118,7 +118,7 @@ td button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-rad
   <button id="btnMenu" style="display:none" aria-label="menu">☰</button>
 </div>
 <div class="page" id="app"></div>
-<div class="ver">v0.1.1</div>
+<div class="ver">v0.1.4</div>
 
 <script>window.LILY_API = 'https://script.google.com/macros/s/AKfycby_q_YvYREEQr0uDP72eUdALPN_U6bCLozJ3orvXuxx_2MX6UE_3XMdcPi8xPmgMHO-Ow/exec';</script>
 <script>/* LILY GIFT STUDIO — 정적 홈페이지용 연결 모듈
@@ -173,7 +173,7 @@ td button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-rad
 })();
 </script>
 <script>
-var APP_VERSION = '0.1.1';
+var APP_VERSION = '0.1.4';
 var SITE_URL = 'https://www.lilygift.vn/';
 var MAX_IMAGES = 6, MAX_EDGE = 1600, MAX_BYTES = 2 * 1024 * 1024;
 var CATS = ['tet', 'birthday', 'anniversary', 'corporate', 'custom'];
@@ -199,7 +199,7 @@ var U = {
     order: 'Thứ tự hiển thị', preview: 'Xem trước', save: 'Lưu', saving: 'Đang lưu…',
     saved: 'Đã lưu ✓', deleted: 'Đã xóa', confirm_del: 'Xóa sản phẩm này? Ảnh cũng sẽ bị xóa. Không thể hoàn tác.',
     compressing: 'Đang nén ảnh…', loading: 'Đang tải…', updated: 'Đã cập nhật ✓',
-    in_stock: 'Còn hàng', sample_note: 'Sản phẩm mẫu — không bao giờ hiển thị cho khách.',
+    in_stock: 'Còn hàng', sample_note: 'Sản phẩm mẫu — khi hiển thị, website sẽ ghi nhãn “Mẫu”. Hãy ẩn hoặc xóa khi đã có sản phẩm thật.',
     logout: 'Đăng xuất', settings: 'Cài đặt', my_pw: 'Đổi mật khẩu của tôi', old_pw: 'Mật khẩu hiện tại', new_pw: 'Mật khẩu mới', change: 'Đổi',
     admins: 'Quản trị viên', add_admin: 'Thêm quản trị viên (vận hành)', role_owner: 'Chủ sở hữu', role_operator: 'Vận hành',
     active: 'Đang hoạt động', revoked: 'Đã thu hồi', revoke: 'Thu hồi', restore: 'Khôi phục', reset_pw: 'Đặt lại MK',
@@ -238,7 +238,7 @@ var U = {
     order: '표시 순서', preview: '미리보기', save: '저장', saving: '저장 중…',
     saved: '저장했습니다 ✓', deleted: '삭제했습니다', confirm_del: '이 상품을 삭제할까요? 사진도 함께 삭제되며 되돌릴 수 없습니다.',
     compressing: '사진 압축 중…', loading: '불러오는 중…', updated: '변경했습니다 ✓',
-    in_stock: '판매 중', sample_note: '샘플 상품 — 고객 화면에는 절대 표시되지 않습니다.',
+    in_stock: '판매 중', sample_note: '샘플 상품 — 공개하면 홈페이지에 ‘샘플’ 표시가 붙습니다. 실제 상품이 생기면 숨기거나 삭제하세요.',
     logout: '로그아웃', settings: '설정', my_pw: '내 비밀번호 변경', old_pw: '현재 비밀번호', new_pw: '새 비밀번호', change: '변경',
     admins: '관리자', add_admin: '운영 관리자 추가', role_owner: '소유자', role_operator: '운영자',
     active: '사용 중', revoked: '권한 회수됨', revoke: '권한 회수', restore: '복구', reset_pw: '비번 재설정',
@@ -381,7 +381,7 @@ function itemHTML(p) {
       (p.sample ? '<span class="tag sample">' + esc(u('sample')) + '</span>' : '') + '</div>' +
     '<div class="acts">' +
       '<button data-act="edit" data-id="' + esc(p.id) + '">' + esc(u('edit')) + '</button>' +
-      (p.sample ? '' : '<button data-act="pub" data-id="' + esc(p.id) + '">' + esc(p.status === 'public' ? u('hide') : u('show')) + '</button>') +
+      '<button data-act="pub" data-id="' + esc(p.id) + '">' + esc(p.status === 'public' ? u('hide') : u('show')) + '</button>' +
       '<button data-act="sold" data-id="' + esc(p.id) + '">' + esc(p.soldOut ? u('mark_in') : u('mark_out')) + '</button>' +
       '<button data-act="del" data-id="' + esc(p.id) + '" style="color:var(--bad)">' + esc(u('del')) + '</button>' +
     '</div></div></div>';
@@ -444,7 +444,7 @@ function renderForm() {
     '</div>' +
 
     '<div class="card" style="padding-top:4px;padding-bottom:4px">' +
-      sw('fPub', u('publish'), u('publish_s'), F.status === 'public', F.sample) +
+      sw('fPub', u('publish'), u('publish_s'), F.status === 'public') +
       sw('fSold', u('soldout_l'), u('soldout_s'), F.soldOut) +
       sw('fFeat', u('featured'), u('featured_s'), F.featured) +
       '<div class="switch"><span>' + esc(u('order')) + '</span><input type="number" id="fOrder" min="1" style="max-width:100px" value="' + esc(F.sortOrder) + '"></div>' +
