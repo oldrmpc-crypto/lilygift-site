@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FAF7F2;--ivory-2:#F3EDE4;--rose:#E7C9C8;--gold:#B99A65;--mocha:#795E50;--dark:#302925;--tet:#9E2028;--line:rgba(48,41,37,.13);--ok:#4E7A4A;--bad:#B03A3A;
+  --sans:'Be Vietnam Pro','Noto Sans KR',system-ui,sans-serif}
+html[lang="ko"]{--sans:'Noto Sans KR','Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--dark);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.top{position:sticky;top:0;z-index:10;background:var(--dark);color:#FBF1E0;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 16px;min-height:56px}
+.top .brand{font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.22em;flex:1;line-height:1.1}
+.top .brand small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:#D9C29A}
+.top button{min-width:44px;min-height:44px;color:#FBF1E0;font-size:12px;padding:0 8px}
+.lang button{opacity:.6;font-weight:500;min-width:38px}
+.lang button.on{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.page{max-width:720px;margin:0 auto;padding:16px}
+h2{font-size:18px;font-weight:600;margin:6px 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mocha);margin:14px 0 6px}
+label .req{color:var(--tet)}
+input[type=text],input[type=password],input[type=tel],input[type=url],input[type=number],select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.hint{font-size:12px;color:var(--mocha);margin-top:4px}
+.btn{min-height:48px;padding:0 18px;border-radius:8px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff}
+.btn.pri{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn.danger{color:var(--bad);border-color:rgba(176,58,58,.4)}
+.btn.block{width:100%}
+a.btn{text-decoration:none;color:var(--dark)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.toolbar .btn{flex:1;min-width:140px}
+.search{margin-bottom:12px}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.filters button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:13px}
+.filters button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.item .th{width:84px;height:84px;flex:none;border-radius:6px;background:var(--ivory-2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:11px}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item .bd{flex:1;min-width:0}
+.item .nm{font-weight:600;font-size:14.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.item .meta{font-size:12.5px;color:var(--mocha);margin-top:2px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--ivory-2);color:var(--mocha);font-weight:500}
+.tag.pub{background:#E5EFE3;color:var(--ok)}
+.tag.priv{background:#EEE;color:#666}
+.tag.out{background:#F6E1E1;color:var(--bad)}
+.tag.sample{background:#FFF1D6;color:#8A6416}
+.item .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.item .acts button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;background:#fff}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--ivory-2)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .x{position:absolute;top:4px;right:4px;width:34px;height:34px;border-radius:50%;background:rgba(48,41,37,.75);color:#fff;font-size:18px;line-height:1}
+.ph .cov{position:absolute;left:4px;bottom:4px;font-size:10px;background:var(--gold);color:#fff;padding:2px 6px;border-radius:4px}
+.ph .mv{position:absolute;left:4px;top:4px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);font-size:14px}
+.ph .sz{position:absolute;right:4px;bottom:4px;font-size:10px;background:rgba(255,255,255,.85);padding:1px 5px;border-radius:4px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pick label{margin:0;min-height:52px;border:1.5px dashed var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--dark);font-weight:600;font-size:14px;cursor:pointer;background:#FFFCF7}
+.pick input{display:none}
+.switch{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--line);gap:12px}
+.switch:last-child{border-bottom:0}
+.switch span{font-weight:500}
+.switch small{display:block;font-weight:400;color:var(--mocha);font-size:12px}
+.tg{position:relative;width:52px;height:30px;flex:none}
+.tg input{opacity:0;width:100%;height:100%;position:absolute;z-index:1;cursor:pointer;margin:0}
+.tg i{position:absolute;inset:0;background:#ccc;border-radius:15px;transition:.2s}
+.tg i:after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.tg input:checked+i{background:var(--ok)}
+.tg input:checked+i:after{left:25px}
+.ltabs{display:flex;gap:6px;margin-top:16px}
+.ltabs button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:500}
+.ltabs button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.ltabs button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-left:4px;vertical-align:middle}
+.sticky-bar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--ivory) 30%);padding:18px 0 10px;display:flex;gap:8px}
+.sticky-bar .btn{flex:1}
+.pv{border:1px solid var(--line);border-radius:10px;background:var(--ivory);padding:16px;max-width:240px;margin:0 auto}
+.pv .im{aspect-ratio:1/1;background:var(--ivory-2);overflow:hidden;position:relative}
+.pv .im img{width:100%;height:100%;object-fit:cover}
+.pv .im .b{position:absolute;top:8px;left:8px;font-size:10px;background:var(--dark);color:#fff;padding:3px 7px;letter-spacing:.1em}
+.pv .n{font-size:13.5px;margin-top:10px}
+.pv .p{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500}
+.pv .a{font-size:11.5px;color:var(--mocha)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:24px;font-size:14px;z-index:50;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast.bad{background:var(--bad)}
+.overlay{position:fixed;inset:0;background:rgba(250,247,242,.85);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:500}
+.spin{width:34px;height:34px;border:3px solid var(--rose);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{text-align:center}
+.login{max-width:400px;margin:40px auto}
+.login .logo{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.3em;text-align:center}
+.login .sub{text-align:center;color:var(--mocha);font-size:13px;margin-bottom:20px}
+.err{color:var(--bad);font-size:13.5px;margin-top:10px;min-height:1em}
+.muted{color:var(--mocha);font-size:13px}
+.ver{text-align:center;font-size:11px;color:var(--mocha);opacity:.7;margin:24px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+td:last-child{text-align:right}
+td button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;background:#fff;margin-left:4px}
+.back{min-height:44px;color:var(--mocha);font-weight:500;padding:0 4px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">LILY GIFT <small id="topSub">Quản lý sản phẩm</small></div>
+  <div class="lang"><button data-ul="vi">VN</button><button data-ul="ko">KR</button></div>
+  <button id="btnMenu" style="display:none" aria-label="menu">☰</button>
+</div>
+<div class="page" id="app"></div>
+<div class="ver">v0.1.0</div>
+
+<script>window.LILY_API = 'https://script.google.com/macros/s/AKfycby_q_YvYREEQr0uDP72eUdALPN_U6bCLozJ3orvXuxx_2MX6UE_3XMdcPi8xPmgMHO-Ow/exec';</script>
+<script>/* LILY GIFT STUDIO — 정적 홈페이지용 연결 모듈
+ * Apps Script 화면에서 쓰던 google.script.* 호출을 같은 이름 그대로 API(fetch) 호출로 바꿔 준다.
+ * 정식 서버로 옮길 때는 LILY_API 주소만 새 서버로 바꾸면 된다. */
+(function () {
+  var API = window.LILY_API;
+  function params() {
+    var p = {};
+    new URLSearchParams(location.search).forEach(function (v, k) { (p[k] = p[k] || []).push(v); });
+    return p;
+  }
+  function call(fn, args, ok, fail) {
+    var req = fn === 'getPublicCatalog'
+      ? fetch(API + '?api=catalog', { method: 'GET', cache: 'no-store' })
+      : fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) });
+    req.then(function (r) { if (!r.ok) throw new Error('NET'); return r.json(); })
+      .then(function (d) { if (d && d.ok) { ok && ok(d.result); } else { fail && fail(new Error((d && d.error) || 'NET')); } })
+      .catch(function (e) { fail && fail(e instanceof Error && /^[A-Z_]{3,}/.test(e.message) ? e : new Error('NET')); });
+  }
+  function runner() {
+    var ok, fail;
+    var base = {
+      withSuccessHandler: function (h) { ok = h; return proxy; },
+      withFailureHandler: function (h) { fail = h; return proxy; }
+    };
+    var proxy = new Proxy(base, {
+      get: function (t, k) {
+        if (k in t) return t[k];
+        return function () { call(String(k), Array.prototype.slice.call(arguments), ok, fail); };
+      }
+    });
+    return proxy;
+  }
+  function toQuery(q) {
+    var s = new URLSearchParams();
+    Object.keys(q || {}).forEach(function (k) { if (q[k] !== '' && q[k] != null && !(k === 'v' && q[k] === 'home')) s.set(k, q[k]); });
+    var str = s.toString();
+    return location.pathname + (str ? '?' + str : '');
+  }
+  window.google = {
+    script: {
+      get run() { return runner(); },
+      url: { getLocation: function (cb) { cb({ parameters: params(), hash: location.hash.slice(1) }); } },
+      history: {
+        push: function (st, q) { history.pushState(q || {}, '', toQuery(q)); },
+        replace: function (st, q) { history.replaceState(q || {}, '', toQuery(q)); },
+        setChangeHandler: function (fn) { window.addEventListener('popstate', function () { fn({ location: { parameters: params() } }); }); }
+      }
+    }
+  };
+})();
+</script>
+<script>
+var APP_VERSION = '0.1.0';
+var SITE_URL = 'https://www.lilygift.vn/';
+var MAX_IMAGES = 6, MAX_EDGE = 1600, MAX_BYTES = 2 * 1024 * 1024;
+var CATS = ['tet', 'birthday', 'anniversary', 'corporate', 'custom'];
+
+var U = {
+  vi: {
+    sub: 'Quản lý sản phẩm', login: 'Đăng nhập', id: 'Tên đăng nhập', pw: 'Mật khẩu', login_btn: 'Đăng nhập',
+    first_title: 'Tạo tài khoản chủ sở hữu', first_hint: 'Chỉ làm một lần. Nhập mã cài đặt nhận từ người quản trị hệ thống.',
+    setup_code: 'Mã cài đặt', pw2: 'Nhập lại mật khẩu', create: 'Tạo tài khoản',
+    id_rule: '3–30 ký tự: chữ thường, số, dấu . _ -', pw_rule: 'Ít nhất 8 ký tự',
+    products: 'Sản phẩm', add: '+ Thêm sản phẩm', view_site: 'Xem website', search: 'Tìm theo tên…',
+    all: 'Tất cả', public: 'Đang hiển thị', private: 'Đang ẩn', soldout: 'Hết hàng', sample: 'Mẫu',
+    edit: 'Sửa', show: 'Hiển thị', hide: 'Ẩn', mark_out: 'Hết hàng', mark_in: 'Còn hàng', del: 'Xóa',
+    no_items: 'Chưa có sản phẩm. Bấm “Thêm sản phẩm” để bắt đầu.',
+    new_title: 'Thêm sản phẩm', edit_title: 'Sửa sản phẩm', back: '‹ Quay lại danh sách',
+    photos: 'Ảnh sản phẩm', camera: '📷 Chụp ảnh', gallery: '🖼 Chọn từ thư viện',
+    photo_hint: 'Tối đa 6 ảnh. Ảnh đầu tiên là ảnh bìa. Ảnh tự động được nén.',
+    cover: 'Ảnh bìa', category: 'Danh mục', price: 'Giá bán (VND)', name: 'Tên sản phẩm', desc: 'Mô tả', items: 'Thành phần (mỗi dòng một món)',
+    lang_vi: 'Tiếng Việt', lang_ko: '한국어', lang_en: 'English', lang_hint: 'Tiếng Việt là bắt buộc. Tiếng Hàn/Anh có thể để trống (sẽ hiện tiếng Việt).',
+    publish: 'Hiển thị trên website', publish_s: 'Tắt = chỉ quản trị viên thấy',
+    soldout_l: 'Hết hàng', soldout_s: 'Hiện nhãn “Hết hàng”',
+    featured: 'Sản phẩm nổi bật', featured_s: 'Hiện ở trang chủ',
+    order: 'Thứ tự hiển thị', preview: 'Xem trước', save: 'Lưu', saving: 'Đang lưu…',
+    saved: 'Đã lưu ✓', deleted: 'Đã xóa', confirm_del: 'Xóa sản phẩm này? Ảnh cũng sẽ bị xóa. Không thể hoàn tác.',
+    compressing: 'Đang nén ảnh…', loading: 'Đang tải…', updated: 'Đã cập nhật ✓',
+    in_stock: 'Còn hàng', sample_note: 'Sản phẩm mẫu — không bao giờ hiển thị cho khách.',
+    logout: 'Đăng xuất', settings: 'Cài đặt', my_pw: 'Đổi mật khẩu của tôi', old_pw: 'Mật khẩu hiện tại', new_pw: 'Mật khẩu mới', change: 'Đổi',
+    admins: 'Quản trị viên', add_admin: 'Thêm quản trị viên (vận hành)', role_owner: 'Chủ sở hữu', role_operator: 'Vận hành',
+    active: 'Đang hoạt động', revoked: 'Đã thu hồi', revoke: 'Thu hồi', restore: 'Khôi phục', reset_pw: 'Đặt lại MK',
+    contact: 'Thông tin liên hệ (hiện trên website)', zalo: 'Số Zalo', phone: 'Số điện thoại', fb: 'Facebook (https://facebook.com/…)', seller: 'Thông tin người bán', address: 'Địa chỉ',
+    contact_hint: 'Để trống nếu chưa xác nhận — website sẽ hiện “đang cập nhật”.',
+    backup: 'Sao lưu dữ liệu', backup_btn: 'Tạo bản sao lưu ngay', backup_done: 'Đã sao lưu: ',
+    new_pw_prompt: 'Mật khẩu mới cho ', confirm_revoke: 'Thu hồi quyền của ',
+    e: {
+      BAD_LOGIN: 'Sai tên đăng nhập hoặc mật khẩu.', LOCKED: 'Đăng nhập sai quá nhiều lần. Thử lại sau 10 phút.',
+      NO_SESSION: 'Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.', FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.',
+      BAD_SETUP_CODE: 'Mã cài đặt không đúng.', ALREADY_SETUP: 'Tài khoản chủ sở hữu đã được tạo.',
+      ID_FORMAT: 'Tên đăng nhập không hợp lệ.', PW_FORMAT: 'Mật khẩu phải có ít nhất 8 ký tự.', PW_MATCH: 'Hai mật khẩu không khớp.',
+      ID_EXISTS: 'Tên đăng nhập đã tồn tại.', CATEGORY: 'Vui lòng chọn danh mục.', NAME_VI: 'Vui lòng nhập tên sản phẩm (tiếng Việt).',
+      PRICE: 'Giá bán không hợp lệ.', TOO_MANY_IMAGES: 'Tối đa 6 ảnh.', IMAGE_TYPE: 'Chỉ chấp nhận ảnh JPG, PNG, WEBP.',
+      IMAGE_SIZE: 'Ảnh quá lớn (tối đa 2MB sau khi nén).', NOT_FOUND: 'Không tìm thấy dữ liệu.', NOT_SETUP: 'Hệ thống chưa được cài đặt.',
+      FB_URL: 'Địa chỉ Facebook phải bắt đầu bằng https://facebook.com/', NET: 'Lỗi kết nối. Vui lòng kiểm tra mạng và thử lại.'
+    }
+  },
+  ko: {
+    sub: '상품 관리', login: '로그인', id: '아이디', pw: '비밀번호', login_btn: '로그인',
+    first_title: '소유자 계정 만들기', first_hint: '한 번만 진행합니다. 설치할 때 받은 설치 코드를 입력하세요.',
+    setup_code: '설치 코드', pw2: '비밀번호 확인', create: '계정 만들기',
+    id_rule: '3~30자: 영문 소문자, 숫자, . _ -', pw_rule: '8자 이상',
+    products: '상품', add: '+ 상품 등록', view_site: '홈페이지 보기', search: '상품명 검색…',
+    all: '전체', public: '공개', private: '비공개', soldout: '품절', sample: '샘플',
+    edit: '수정', show: '공개', hide: '숨김', mark_out: '품절 처리', mark_in: '판매 중', del: '삭제',
+    no_items: '등록된 상품이 없습니다. “상품 등록”을 눌러 시작하세요.',
+    new_title: '상품 등록', edit_title: '상품 수정', back: '‹ 목록으로',
+    photos: '상품 사진', camera: '📷 촬영', gallery: '🖼 갤러리',
+    photo_hint: '최대 6장. 첫 사진이 대표 사진입니다. 자동으로 압축됩니다.',
+    cover: '대표', category: '카테고리', price: '판매가 (VND)', name: '상품명', desc: '설명', items: '구성품 (한 줄에 하나)',
+    lang_vi: 'Tiếng Việt', lang_ko: '한국어', lang_en: 'English', lang_hint: '베트남어는 필수입니다. 한국어·영어는 비워 두면 베트남어로 표시됩니다.',
+    publish: '홈페이지에 공개', publish_s: '끄면 관리자만 볼 수 있음',
+    soldout_l: '품절', soldout_s: '“품절” 표시',
+    featured: '추천 상품', featured_s: '메인 화면에 표시',
+    order: '표시 순서', preview: '미리보기', save: '저장', saving: '저장 중…',
+    saved: '저장했습니다 ✓', deleted: '삭제했습니다', confirm_del: '이 상품을 삭제할까요? 사진도 함께 삭제되며 되돌릴 수 없습니다.',
+    compressing: '사진 압축 중…', loading: '불러오는 중…', updated: '변경했습니다 ✓',
+    in_stock: '판매 중', sample_note: '샘플 상품 — 고객 화면에는 절대 표시되지 않습니다.',
+    logout: '로그아웃', settings: '설정', my_pw: '내 비밀번호 변경', old_pw: '현재 비밀번호', new_pw: '새 비밀번호', change: '변경',
+    admins: '관리자', add_admin: '운영 관리자 추가', role_owner: '소유자', role_operator: '운영자',
+    active: '사용 중', revoked: '권한 회수됨', revoke: '권한 회수', restore: '복구', reset_pw: '비번 재설정',
+    contact: '연락처 (홈페이지 표시)', zalo: 'Zalo 번호', phone: '전화번호', fb: 'Facebook (https://facebook.com/…)', seller: '판매자 정보', address: '주소',
+    contact_hint: '확정 전에는 비워 두세요 — 홈페이지에 “확정 후 안내”로 표시됩니다.',
+    backup: '데이터 백업', backup_btn: '지금 백업 만들기', backup_done: '백업 완료: ',
+    new_pw_prompt: '새 비밀번호: ', confirm_revoke: '권한을 회수할까요: ',
+    e: {
+      BAD_LOGIN: '아이디 또는 비밀번호가 틀렸습니다.', LOCKED: '로그인 실패가 많아 10분간 잠겼습니다.',
+      NO_SESSION: '로그인이 만료되었습니다. 다시 로그인하세요.', FORBIDDEN: '권한이 없습니다.',
+      BAD_SETUP_CODE: '설치 코드가 틀렸습니다.', ALREADY_SETUP: '소유자 계정이 이미 있습니다.',
+      ID_FORMAT: '아이디 형식이 맞지 않습니다.', PW_FORMAT: '비밀번호는 8자 이상이어야 합니다.', PW_MATCH: '비밀번호가 서로 다릅니다.',
+      ID_EXISTS: '이미 있는 아이디입니다.', CATEGORY: '카테고리를 선택하세요.', NAME_VI: '베트남어 상품명을 입력하세요.',
+      PRICE: '가격이 올바르지 않습니다.', TOO_MANY_IMAGES: '사진은 최대 6장입니다.', IMAGE_TYPE: 'JPG, PNG, WEBP만 가능합니다.',
+      IMAGE_SIZE: '사진이 너무 큽니다 (압축 후 2MB 이하).', NOT_FOUND: '데이터를 찾을 수 없습니다.', NOT_SETUP: '아직 설치되지 않았습니다.',
+      FB_URL: 'Facebook 주소는 https://facebook.com/ 으로 시작해야 합니다.', NET: '연결 오류입니다. 네트워크를 확인하고 다시 시도하세요.'
+    }
+  }
+};
+var CAT_NAMES = {
+  vi: { tet: 'Quà Tết', birthday: 'Quà sinh nhật', anniversary: 'Quà kỷ niệm', corporate: 'Quà doanh nghiệp', custom: 'Quà theo yêu cầu' },
+  ko: { tet: '설날 선물', birthday: '생일 선물', anniversary: '기념일 선물', corporate: '기업 선물', custom: '맞춤형 선물' }
+};
+
+var S = { ul: 'vi', token: '', me: null, products: [], filter: 'all', q: '', screen: 'list', form: null };
+
+function u(k) { return U[S.ul][k] || U.vi[k] || k; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function price(n) { return new Intl.NumberFormat('vi-VN').format(n || 0) + ' ₫'; }
+function img(id, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w; }
+function $(s) { return document.querySelector(s); }
+function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
+function storeL(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+function toast(msg, bad) {
+  var d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.textContent = msg;
+  document.body.appendChild(d); setTimeout(function () { d.remove(); }, bad ? 4200 : 2200);
+}
+function busy(on, msg) {
+  var o = $('#overlay');
+  if (on) { if (!o) { o = document.createElement('div'); o.id = 'overlay'; o.className = 'overlay'; document.body.appendChild(o); } o.innerHTML = '<div class="spin"></div><div>' + esc(msg || u('loading')) + '</div>'; }
+  else if (o) o.remove();
+}
+function errMsg(err) {
+  var m = (err && (err.message || String(err))) || '';
+  var code = (m.match(/[A-Z_]{4,}/) || [])[0];
+  var map = U[S.ul].e;
+  if (code && map[code]) return map[code];
+  return map.NET;
+}
+
+/** 서버 호출 — 세션 만료 시 로그인 화면으로 */
+function call(fn, args, ok, fail) {
+  google.script.run
+    .withSuccessHandler(ok)
+    .withFailureHandler(function (err) {
+      busy(false);
+      if (/NO_SESSION/.test(String(err && err.message))) { S.token = ''; store('lily_tok', null); renderLogin(); toast(u('e').NO_SESSION, true); return; }
+      if (fail) fail(err); else toast(errMsg(err), true);
+    })[fn].apply(null, args);
+}
+
+/* ---------- 언어 ---------- */
+function setUL(l) {
+  S.ul = U[l] ? l : 'vi'; document.documentElement.lang = S.ul; storeL('lily_admin_lang', S.ul);
+  document.querySelectorAll('[data-ul]').forEach(function (b) { b.classList.toggle('on', b.dataset.ul === S.ul); });
+  $('#topSub').textContent = u('sub');
+}
+
+/* ---------- 로그인 / 최초 설정 ---------- */
+function renderLogin(firstRun) {
+  $('#btnMenu').style.display = 'none';
+  var app = $('#app');
+  if (firstRun) {
+    app.innerHTML = '<div class="login"><div class="logo">LILY</div><div class="sub">GIFT STUDIO</div><div class="card">' +
+      '<h2>' + esc(u('first_title')) + '</h2><p class="muted">' + esc(u('first_hint')) + '</p>' +
+      '<label>' + esc(u('setup_code')) + '</label><input type="text" id="fCode" autocomplete="off" autocapitalize="characters">' +
+      '<label>' + esc(u('id')) + '</label><input type="text" id="fId" autocomplete="username" autocapitalize="none"><div class="hint">' + esc(u('id_rule')) + '</div>' +
+      '<label>' + esc(u('pw')) + '</label><input type="password" id="fPw" autocomplete="new-password"><div class="hint">' + esc(u('pw_rule')) + '</div>' +
+      '<label>' + esc(u('pw2')) + '</label><input type="password" id="fPw2" autocomplete="new-password">' +
+      '<div class="err" id="err"></div><button class="btn pri block" id="bCreate" style="margin-top:12px">' + esc(u('create')) + '</button></div></div>';
+    $('#bCreate').onclick = function () {
+      if ($('#fPw').value !== $('#fPw2').value) { $('#err').textContent = u('e').PW_MATCH; return; }
+      busy(true);
+      call('createOwner', [$('#fCode').value, $('#fId').value, $('#fPw').value], onLogin, function (e) { $('#err').textContent = errMsg(e); });
+    };
+    return;
+  }
+  app.innerHTML = '<div class="login"><div class="logo">LILY</div><div class="sub">GIFT STUDIO</div><div class="card">' +
+    '<h2>' + esc(u('login')) + '</h2>' +
+    '<label>' + esc(u('id')) + '</label><input type="text" id="fId" autocomplete="username" autocapitalize="none">' +
+    '<label>' + esc(u('pw')) + '</label><input type="password" id="fPw" autocomplete="current-password">' +
+    '<div class="err" id="err"></div><button class="btn pri block" id="bLogin" style="margin-top:12px">' + esc(u('login_btn')) + '</button></div></div>';
+  var doLogin = function () {
+    $('#err').textContent = ''; busy(true);
+    call('login', [$('#fId').value, $('#fPw').value], onLogin, function (e) { $('#err').textContent = errMsg(e); });
+  };
+  $('#bLogin').onclick = doLogin;
+  $('#fPw').onkeydown = function (e) { if (e.key === 'Enter') doLogin(); };
+}
+function onLogin(r) {
+  busy(false);
+  S.token = r.token; S.me = { id: r.id, role: r.role }; store('lily_tok', r.token);
+  $('#btnMenu').style.display = '';
+  loadProducts();
+}
+
+/* ---------- 상품 목록 ---------- */
+function loadProducts() {
+  busy(true);
+  call('adminListProducts', [S.token], function (list) { busy(false); S.products = list; S.screen = 'list'; renderList(); });
+}
+function renderList() {
+  S.screen = 'list';
+  var ps = S.products.filter(function (p) {
+    if (S.filter === 'public' && p.status !== 'public') return false;
+    if (S.filter === 'private' && p.status === 'public') return false;
+    if (S.filter === 'soldout' && !p.soldOut) return false;
+    if (S.q && (p.name_vi + ' ' + p.name_ko + ' ' + p.name_en).toLowerCase().indexOf(S.q.toLowerCase()) < 0) return false;
+    return true;
+  });
+  var f = function (k) { return '<button data-f="' + k + '" class="' + (S.filter === k ? 'on' : '') + '">' + esc(u(k)) + '</button>'; };
+  $('#app').innerHTML =
+    '<div class="toolbar"><button class="btn gold" id="bAdd">' + esc(u('add')) + '</button>' +
+    '<a class="btn" href="' + esc(SITE_URL) + '" target="_blank" rel="noopener">' + esc(u('view_site')) + ' ↗</a></div>' +
+    '<input type="text" class="search" id="q" placeholder="' + esc(u('search')) + '" value="' + esc(S.q) + '">' +
+    '<div class="filters">' + f('all') + f('public') + f('private') + f('soldout') + '</div>' +
+    (ps.length ? ps.map(itemHTML).join('') : '<div class="card center muted">' + esc(u('no_items')) + '</div>');
+  $('#bAdd').onclick = function () { openForm(null); };
+  $('#q').oninput = function () { S.q = this.value; var pos = this.selectionStart; renderList(); var q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); };
+}
+function itemHTML(p) {
+  var name = (S.ul === 'ko' && p.name_ko) ? p.name_ko : p.name_vi;
+  return '<div class="item"><div class="th">' + (p.images[0] ? '<img loading="lazy" src="' + img(p.images[0], 200) + '" alt="">' : '—') + '</div>' +
+    '<div class="bd"><div class="nm">' + esc(name) + '</div>' +
+    '<div class="meta">' + esc(CAT_NAMES[S.ul][p.category] || p.category) + ' · ' + price(p.price) + '</div>' +
+    '<div class="tags">' + (p.status === 'public' ? '<span class="tag pub">' + esc(u('public')) + '</span>' : '<span class="tag priv">' + esc(u('private')) + '</span>') +
+      (p.soldOut ? '<span class="tag out">' + esc(u('soldout')) + '</span>' : '') +
+      (p.featured ? '<span class="tag">★</span>' : '') +
+      (p.sample ? '<span class="tag sample">' + esc(u('sample')) + '</span>' : '') + '</div>' +
+    '<div class="acts">' +
+      '<button data-act="edit" data-id="' + esc(p.id) + '">' + esc(u('edit')) + '</button>' +
+      (p.sample ? '' : '<button data-act="pub" data-id="' + esc(p.id) + '">' + esc(p.status === 'public' ? u('hide') : u('show')) + '</button>') +
+      '<button data-act="sold" data-id="' + esc(p.id) + '">' + esc(p.soldOut ? u('mark_in') : u('mark_out')) + '</button>' +
+      '<button data-act="del" data-id="' + esc(p.id) + '" style="color:var(--bad)">' + esc(u('del')) + '</button>' +
+    '</div></div></div>';
+}
+function findP(id) { return S.products.filter(function (p) { return p.id === id; })[0]; }
+
+/* ---------- 상품 등록/수정 ---------- */
+function openForm(p) {
+  S.screen = 'form';
+  S.form = {
+    id: p ? p.id : '', sample: p ? p.sample : false,
+    category: p ? p.category : '', price: p ? p.price : '', sortOrder: p ? p.sortOrder : '',
+    status: p ? p.status : 'private', soldOut: p ? p.soldOut : false, featured: p ? p.featured : false,
+    name_vi: p ? p.name_vi : '', name_ko: p ? p.name_ko : '', name_en: p ? p.name_en : '',
+    desc_vi: p ? p.desc_vi : '', desc_ko: p ? p.desc_ko : '', desc_en: p ? p.desc_en : '',
+    items_vi: p ? p.items_vi : '', items_ko: p ? p.items_ko : '', items_en: p ? p.items_en : '',
+    photos: p ? p.images.map(function (id) { return { id: id }; }) : [],
+    tl: 'vi', preview: false
+  };
+  renderForm();
+  window.scrollTo(0, 0);
+}
+function collect() {
+  var F = S.form; if (!F || !$('#fCat')) return;
+  F.category = $('#fCat').value; F.price = $('#fPrice').value; F.sortOrder = $('#fOrder').value;
+  F.status = $('#fPub').checked ? 'public' : 'private'; F.soldOut = $('#fSold').checked; F.featured = $('#fFeat').checked;
+  F['name_' + F.tl] = $('#fName').value; F['desc_' + F.tl] = $('#fDesc').value; F['items_' + F.tl] = $('#fItems').value;
+}
+function renderForm() {
+  var F = S.form;
+  var dot = function (l) { return F['name_' + l] ? '<span class="dot"></span>' : ''; };
+  var photosHTML = F.photos.map(function (ph, i) {
+    var src = ph.id ? img(ph.id, 300) : ph.dataUrl;
+    return '<div class="ph"><img src="' + esc(src) + '" alt="">' +
+      (i === 0 ? '<span class="cov">' + esc(u('cover')) + '</span>' : '<button class="mv" data-cover="' + i + '" title="' + esc(u('cover')) + '">★</button>') +
+      (ph.bytes ? '<span class="sz">' + Math.round(ph.bytes / 1024) + 'KB</span>' : '') +
+      '<button class="x" data-rm="' + i + '" aria-label="x">×</button></div>';
+  }).join('');
+  var full = F.photos.length >= MAX_IMAGES;
+  $('#app').innerHTML =
+    '<button class="back" id="bBack">' + esc(u('back')) + '</button>' +
+    '<h2>' + esc(F.id ? u('edit_title') : u('new_title')) + '</h2>' +
+    (F.sample ? '<div class="card" style="background:#FFF7E6;font-size:13px">' + esc(u('sample_note')) + '</div>' : '') +
+
+    '<div class="card"><label>' + esc(u('photos')) + '</label>' +
+      '<div class="photos">' + photosHTML + '</div>' +
+      (full ? '' : '<div class="pick"><label>' + esc(u('camera')) + '<input type="file" accept="image/*" capture="environment" id="inCam"></label>' +
+        '<label>' + esc(u('gallery')) + '<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" multiple id="inGal"></label></div>') +
+      '<div class="hint">' + esc(u('photo_hint')) + '</div></div>' +
+
+    '<div class="card">' +
+      '<label>' + esc(u('category')) + ' <span class="req">*</span></label><select id="fCat"><option value="">—</option>' +
+        CATS.map(function (c) { return '<option value="' + c + '"' + (F.category === c ? ' selected' : '') + '>' + esc(CAT_NAMES[S.ul][c]) + '</option>'; }).join('') + '</select>' +
+      '<label>' + esc(u('price')) + ' <span class="req">*</span></label><input type="text" inputmode="numeric" id="fPrice" value="' + esc(F.price === '' ? '' : new Intl.NumberFormat('vi-VN').format(F.price)) + '" placeholder="990.000">' +
+      '<div class="ltabs">' + ['vi', 'ko', 'en'].map(function (l) { return '<button data-tl="' + l + '" class="' + (F.tl === l ? 'on' : '') + '">' + esc(u('lang_' + l)) + dot(l) + '</button>'; }).join('') + '</div>' +
+      '<div class="hint">' + esc(u('lang_hint')) + '</div>' +
+      '<label>' + esc(u('name')) + (F.tl === 'vi' ? ' <span class="req">*</span>' : '') + '</label><input type="text" id="fName" maxlength="120" value="' + esc(F['name_' + F.tl]) + '">' +
+      '<label>' + esc(u('desc')) + '</label><textarea id="fDesc" maxlength="3000">' + esc(F['desc_' + F.tl]) + '</textarea>' +
+      '<label>' + esc(u('items')) + '</label><textarea id="fItems" maxlength="3000">' + esc(F['items_' + F.tl]) + '</textarea>' +
+    '</div>' +
+
+    '<div class="card" style="padding-top:4px;padding-bottom:4px">' +
+      sw('fPub', u('publish'), u('publish_s'), F.status === 'public', F.sample) +
+      sw('fSold', u('soldout_l'), u('soldout_s'), F.soldOut) +
+      sw('fFeat', u('featured'), u('featured_s'), F.featured) +
+      '<div class="switch"><span>' + esc(u('order')) + '</span><input type="number" id="fOrder" min="1" style="max-width:100px" value="' + esc(F.sortOrder) + '"></div>' +
+    '</div>' +
+
+    '<div id="pvBox"></div>' +
+    '<div class="sticky-bar"><button class="btn" id="bPv">' + esc(u('preview')) + '</button><button class="btn pri" id="bSave">' + esc(u('save')) + '</button></div>';
+
+  $('#bBack').onclick = function () { renderList(); window.scrollTo(0, 0); };
+  $('#bSave').onclick = save;
+  $('#bPv').onclick = function () { collect(); showPreview(); };
+  $('#fPrice').oninput = function () {
+    var n = this.value.replace(/[^\d]/g, ''); this.value = n ? new Intl.NumberFormat('vi-VN').format(+n) : '';
+  };
+  var cam = $('#inCam'), gal = $('#inGal');
+  if (cam) cam.onchange = function () { addFiles(this.files); };
+  if (gal) gal.onchange = function () { addFiles(this.files); };
+  if (F.preview) showPreview();
+}
+function sw(id, t, s, on, disabled) {
+  return '<div class="switch"><span>' + esc(t) + '<small>' + esc(s) + '</small></span><span class="tg"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + (disabled ? ' disabled' : '') + '><i></i></span></div>';
+}
+function showPreview() {
+  var F = S.form; F.preview = true;
+  var cover = F.photos[0];
+  var src = cover ? (cover.id ? img(cover.id, 500) : cover.dataUrl) : '';
+  var nm = F['name_' + F.tl] || F.name_vi || '—';
+  var pr = +String(F.price).replace(/[^\d]/g, '') || 0;
+  $('#pvBox').innerHTML = '<div class="card"><label style="margin-top:0">' + esc(u('preview')) + '</label><div class="pv">' +
+    '<div class="im">' + (src ? '<img src="' + esc(src) + '" alt="">' : '') + (F.soldOut ? '<span class="b">' + esc(u('soldout')).toUpperCase() + '</span>' : '') + '</div>' +
+    '<div class="n">' + esc(nm) + '</div><div class="p">' + price(pr) + '</div>' +
+    '<div class="a">' + esc(F.soldOut ? u('soldout') : u('in_stock')) + '</div></div></div>';
+  $('#pvBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* 사진 압축: 긴 변 1600px, JPEG, 2MB 이하가 될 때까지 품질 조정 */
+function compress(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () {
+      URL.revokeObjectURL(url);
+      var w = im.naturalWidth, h = im.naturalHeight, s = Math.min(1, MAX_EDGE / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      var q = 0.85, out;
+      do { out = c.toDataURL('image/jpeg', q); q -= 0.1; } while (out.length * 0.75 > MAX_BYTES && q > 0.35);
+      var b64 = out.split(',')[1];
+      var bytes = Math.round(b64.length * 0.75);
+      if (bytes > MAX_BYTES) return reject(new Error('IMAGE_SIZE'));
+      resolve({ dataUrl: out, b64: b64, mime: 'image/jpeg', bytes: bytes });
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('IMAGE_TYPE')); };
+    im.src = url;
+  });
+}
+function addFiles(files) {
+  collect();
+  var list = Array.prototype.slice.call(files || []).slice(0, MAX_IMAGES - S.form.photos.length);
+  if (!list.length) return;
+  busy(true, u('compressing'));
+  list.reduce(function (pr, f) {
+    return pr.then(function () {
+      if (f.size > 40 * 1024 * 1024) throw new Error('IMAGE_SIZE');
+      return compress(f).then(function (r) { S.form.photos.push(r); });
+    });
+  }, Promise.resolve()).then(function () { busy(false); renderForm(); })
+    .catch(function (e) { busy(false); renderForm(); toast(errMsg(e), true); });
+}
+
+function save() {
+  collect();
+  var F = S.form;
+  if (!F.category) return toast(u('e').CATEGORY, true);
+  if (!String(F.name_vi || '').trim()) { F.tl = 'vi'; renderForm(); return toast(u('e').NAME_VI, true); }
+  var pr = String(F.price).replace(/[^\d]/g, '');
+  if (pr === '') return toast(u('e').PRICE, true);
+  var data = {
+    id: F.id, category: F.category, price: pr, sortOrder: F.sortOrder, status: F.status, soldOut: F.soldOut, featured: F.featured,
+    name_vi: F.name_vi, name_ko: F.name_ko, name_en: F.name_en, desc_vi: F.desc_vi, desc_ko: F.desc_ko, desc_en: F.desc_en,
+    items_vi: F.items_vi, items_ko: F.items_ko, items_en: F.items_en
+  };
+  var keep = [], fresh = [], order = [];
+  F.photos.forEach(function (p) {
+    if (p.id) { keep.push(p.id); order.push(p.id); }
+    else { order.push('new:' + fresh.length); fresh.push({ mime: p.mime, b64: p.b64 }); }
+  });
+  busy(true, u('saving'));
+  call('adminSaveProduct', [S.token, data, keep, fresh, order], function () {
+    busy(false); toast(u('saved')); loadProducts();
+  });
+}
+
+/* ---------- 설정 (소유자: 관리자·연락처·백업 / 모두: 내 비밀번호) ---------- */
+function renderSettings() {
+  S.screen = 'settings';
+  var isOwner = S.me && S.me.role === 'owner';
+  $('#app').innerHTML =
+    '<button class="back" id="bBack">' + esc(u('back')) + '</button><h2>' + esc(u('settings')) + '</h2>' +
+    '<div class="card"><div class="muted">' + esc(S.me.id) + ' · ' + esc(u('role_' + S.me.role)) + '</div>' +
+      '<button class="btn block" id="bOut" style="margin-top:10px">' + esc(u('logout')) + '</button></div>' +
+    '<div class="card"><h2>' + esc(u('my_pw')) + '</h2>' +
+      '<label>' + esc(u('old_pw')) + '</label><input type="password" id="pOld" autocomplete="current-password">' +
+      '<label>' + esc(u('new_pw')) + '</label><input type="password" id="pNew" autocomplete="new-password"><div class="hint">' + esc(u('pw_rule')) + '</div>' +
+      '<button class="btn pri block" id="bPw" style="margin-top:12px">' + esc(u('change')) + '</button></div>' +
+    (isOwner ?
+      '<div class="card"><h2>' + esc(u('admins')) + '</h2><table id="tAdm"><tr><td class="muted">' + esc(u('loading')) + '</td></tr></table>' +
+        '<label>' + esc(u('add_admin')) + '</label><input type="text" id="aId" placeholder="' + esc(u('id')) + '" autocapitalize="none"><div class="hint">' + esc(u('id_rule')) + '</div>' +
+        '<input type="password" id="aPw" placeholder="' + esc(u('pw')) + '" style="margin-top:8px" autocomplete="new-password"><div class="hint">' + esc(u('pw_rule')) + '</div>' +
+        '<button class="btn pri block" id="bAddA" style="margin-top:10px">+ ' + esc(u('add_admin')) + '</button></div>' +
+      '<div class="card"><h2>' + esc(u('contact')) + '</h2><div class="hint">' + esc(u('contact_hint')) + '</div>' +
+        '<label>' + esc(u('zalo')) + '</label><input type="tel" id="cZalo">' +
+        '<label>' + esc(u('phone')) + '</label><input type="tel" id="cPhone">' +
+        '<label>' + esc(u('fb')) + '</label><input type="url" id="cFb">' +
+        '<label>' + esc(u('seller')) + '</label><textarea id="cSeller" style="min-height:70px"></textarea>' +
+        '<label>' + esc(u('address')) + '</label><input type="text" id="cAddr">' +
+        '<button class="btn pri block" id="bC" style="margin-top:12px">' + esc(u('save')) + '</button></div>' +
+      '<div class="card"><h2>' + esc(u('backup')) + '</h2><button class="btn block" id="bBk">' + esc(u('backup_btn')) + '</button></div>'
+      : '');
+
+  $('#bBack').onclick = function () { renderList(); };
+  $('#bOut').onclick = function () { call('logout', [S.token], function () { }); S.token = ''; store('lily_tok', null); renderLogin(); };
+  $('#bPw').onclick = function () {
+    busy(true); call('changeMyPassword', [S.token, $('#pOld').value, $('#pNew').value], function () { busy(false); toast(u('updated')); $('#pOld').value = $('#pNew').value = ''; });
+  };
+  if (!isOwner) return;
+  loadAdmins();
+  call('ownerGetContact', [S.token], function (c) {
+    $('#cZalo').value = c.zalo; $('#cPhone').value = c.phone; $('#cFb').value = c.facebook; $('#cSeller').value = c.seller; $('#cAddr').value = c.address;
+  });
+  $('#bAddA').onclick = function () {
+    busy(true); call('ownerAddAdmin', [S.token, $('#aId').value, $('#aPw').value], function () { busy(false); toast(u('updated')); $('#aId').value = $('#aPw').value = ''; loadAdmins(); });
+  };
+  $('#bC').onclick = function () {
+    busy(true); call('ownerSetContact', [S.token, { zalo: $('#cZalo').value, phone: $('#cPhone').value, facebook: $('#cFb').value, seller: $('#cSeller').value, address: $('#cAddr').value }],
+      function () { busy(false); toast(u('updated')); });
+  };
+  $('#bBk').onclick = function () { busy(true); call('ownerBackup', [S.token], function (n) { busy(false); toast(u('backup_done') + n); }); };
+}
+function loadAdmins() {
+  call('ownerListAdmins', [S.token], function (list) {
+    $('#tAdm').innerHTML = list.map(function (a) {
+      return '<tr><td><b>' + esc(a.id) + '</b><br><span class="muted">' + esc(u('role_' + a.role)) + ' · ' + esc(a.active ? u('active') : u('revoked')) + '</span></td><td>' +
+        (a.role === 'owner' ? '' : '<button data-rp="' + esc(a.id) + '">' + esc(u('reset_pw')) + '</button><button data-ra="' + esc(a.id) + '" data-on="' + (a.active ? 0 : 1) + '">' + esc(a.active ? u('revoke') : u('restore')) + '</button>') +
+        '</td></tr>';
+    }).join('');
+  });
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click', function (e) {
+  var b;
+  if ((b = e.target.closest('[data-ul]'))) { if (S.form && S.screen === 'form') collect(); setUL(b.dataset.ul); rerender(); return; }
+  if ((b = e.target.closest('[data-f]'))) { S.filter = b.dataset.f; renderList(); return; }
+  if ((b = e.target.closest('[data-tl]'))) { collect(); S.form.tl = b.dataset.tl; renderForm(); return; }
+  if ((b = e.target.closest('[data-rm]'))) { collect(); S.form.photos.splice(+b.dataset.rm, 1); renderForm(); return; }
+  if ((b = e.target.closest('[data-cover]'))) { collect(); var i = +b.dataset.cover; var ph = S.form.photos.splice(i, 1)[0]; S.form.photos.unshift(ph); renderForm(); return; }
+  if ((b = e.target.closest('[data-act]'))) {
+    var id = b.dataset.id, p = findP(id), act = b.dataset.act;
+    if (act === 'edit') return openForm(p);
+    if (act === 'pub') { busy(true); return call('adminSetFlag', [S.token, id, 'status', p.status === 'public' ? 'private' : 'public'], function () { toast(u('updated')); loadProducts(); }); }
+    if (act === 'sold') { busy(true); return call('adminSetFlag', [S.token, id, 'soldOut', !p.soldOut], function () { toast(u('updated')); loadProducts(); }); }
+    if (act === 'del') { if (!confirm(u('confirm_del'))) return; busy(true); return call('adminDeleteProduct', [S.token, id], function () { toast(u('deleted')); loadProducts(); }); }
+  }
+  if ((b = e.target.closest('[data-rp]'))) {
+    var pw = prompt(u('new_pw_prompt') + b.dataset.rp + ' (' + u('pw_rule') + ')'); if (!pw) return;
+    busy(true); call('ownerResetPassword', [S.token, b.dataset.rp, pw], function () { busy(false); toast(u('updated')); }); return;
+  }
+  if ((b = e.target.closest('[data-ra]'))) {
+    var on = b.dataset.on === '1';
+    if (!on && !confirm(u('confirm_revoke') + b.dataset.ra)) return;
+    busy(true); call('ownerSetAdminActive', [S.token, b.dataset.ra, on], function () { busy(false); toast(u('updated')); loadAdmins(); }); return;
+  }
+});
+$('#btnMenu').onclick = function () { if (S.token) renderSettings(); };
+function rerender() {
+  if (!S.token) return boot();
+  if (S.screen === 'form') renderForm(); else if (S.screen === 'settings') renderSettings(); else renderList();
+}
+
+function boot() {
+  busy(true);
+  google.script.run.withFailureHandler(function () { busy(false); $('#app').innerHTML = '<div class="card center"><p>' + esc(u('e').NET) + '</p><button class="btn" onclick="boot()" style="margin-top:12px">↻</button></div>'; })
+    .withSuccessHandler(function (st) {
+      busy(false);
+      if (!st.ready) { $('#app').innerHTML = '<div class="card center">' + esc(u('e').NOT_SETUP) + '</div>'; return; }
+      if (!st.hasAdmins) return renderLogin(true);
+      var tok = store('lily_tok');
+      if (!tok) return renderLogin();
+      google.script.run.withSuccessHandler(function (me) { S.token = tok; S.me = me; $('#btnMenu').style.display = ''; loadProducts(); })
+        .withFailureHandler(function () { store('lily_tok', null); renderLogin(); }).whoAmI(tok);
+    }).getAdminStatus();
+}
+setUL(storeL('lily_admin_lang') || 'vi');
+boot();
+</script>
+</body>
+</html>
