@@ -118,7 +118,7 @@ td button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-rad
   <button id="btnMenu" style="display:none" aria-label="menu">☰</button>
 </div>
 <div class="page" id="app"></div>
-<div class="ver">v0.1.0</div>
+<div class="ver">v0.1.1</div>
 
 <script>window.LILY_API = 'https://script.google.com/macros/s/AKfycby_q_YvYREEQr0uDP72eUdALPN_U6bCLozJ3orvXuxx_2MX6UE_3XMdcPi8xPmgMHO-Ow/exec';</script>
 <script>/* LILY GIFT STUDIO — 정적 홈페이지용 연결 모듈
@@ -173,7 +173,7 @@ td button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-rad
 })();
 </script>
 <script>
-var APP_VERSION = '0.1.0';
+var APP_VERSION = '0.1.1';
 var SITE_URL = 'https://www.lilygift.vn/';
 var MAX_IMAGES = 6, MAX_EDGE = 1600, MAX_BYTES = 2 * 1024 * 1024;
 var CATS = ['tet', 'birthday', 'anniversary', 'corporate', 'custom'];
@@ -206,7 +206,7 @@ var U = {
     contact: 'Thông tin liên hệ (hiện trên website)', zalo: 'Số Zalo', phone: 'Số điện thoại', fb: 'Facebook (https://facebook.com/…)', seller: 'Thông tin người bán', address: 'Địa chỉ',
     contact_hint: 'Để trống nếu chưa xác nhận — website sẽ hiện “đang cập nhật”.',
     backup: 'Sao lưu dữ liệu', backup_btn: 'Tạo bản sao lưu ngay', backup_done: 'Đã sao lưu: ',
-    new_pw_prompt: 'Mật khẩu mới cho ', confirm_revoke: 'Thu hồi quyền của ',
+    new_pw_prompt: 'Đặt lại mật khẩu cho ', new_pw2: 'Nhập lại mật khẩu mới', cancel: 'Hủy', confirm_revoke: 'Thu hồi quyền của ',
     e: {
       BAD_LOGIN: 'Sai tên đăng nhập hoặc mật khẩu.', LOCKED: 'Đăng nhập sai quá nhiều lần. Thử lại sau 10 phút.',
       NO_SESSION: 'Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.', FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.',
@@ -245,7 +245,7 @@ var U = {
     contact: '연락처 (홈페이지 표시)', zalo: 'Zalo 번호', phone: '전화번호', fb: 'Facebook (https://facebook.com/…)', seller: '판매자 정보', address: '주소',
     contact_hint: '확정 전에는 비워 두세요 — 홈페이지에 “확정 후 안내”로 표시됩니다.',
     backup: '데이터 백업', backup_btn: '지금 백업 만들기', backup_done: '백업 완료: ',
-    new_pw_prompt: '새 비밀번호: ', confirm_revoke: '권한을 회수할까요: ',
+    new_pw_prompt: '비밀번호 재설정: ', new_pw2: '새 비밀번호 확인', cancel: '취소', confirm_revoke: '권한을 회수할까요: ',
     e: {
       BAD_LOGIN: '아이디 또는 비밀번호가 틀렸습니다.', LOCKED: '로그인 실패가 많아 10분간 잠겼습니다.',
       NO_SESSION: '로그인이 만료되었습니다. 다시 로그인하세요.', FORBIDDEN: '권한이 없습니다.',
@@ -549,11 +549,14 @@ function renderSettings() {
     '<div class="card"><h2>' + esc(u('my_pw')) + '</h2>' +
       '<label>' + esc(u('old_pw')) + '</label><input type="password" id="pOld" autocomplete="current-password">' +
       '<label>' + esc(u('new_pw')) + '</label><input type="password" id="pNew" autocomplete="new-password"><div class="hint">' + esc(u('pw_rule')) + '</div>' +
+      '<label>' + esc(u('new_pw2')) + '</label><input type="password" id="pNew2" autocomplete="new-password">' +
       '<button class="btn pri block" id="bPw" style="margin-top:12px">' + esc(u('change')) + '</button></div>' +
     (isOwner ?
       '<div class="card"><h2>' + esc(u('admins')) + '</h2><table id="tAdm"><tr><td class="muted">' + esc(u('loading')) + '</td></tr></table>' +
+        '<div id="rpBox"></div>' +
         '<label>' + esc(u('add_admin')) + '</label><input type="text" id="aId" placeholder="' + esc(u('id')) + '" autocapitalize="none"><div class="hint">' + esc(u('id_rule')) + '</div>' +
         '<input type="password" id="aPw" placeholder="' + esc(u('pw')) + '" style="margin-top:8px" autocomplete="new-password"><div class="hint">' + esc(u('pw_rule')) + '</div>' +
+        '<input type="password" id="aPw2" placeholder="' + esc(u('pw2')) + '" style="margin-top:8px" autocomplete="new-password">' +
         '<button class="btn pri block" id="bAddA" style="margin-top:10px">+ ' + esc(u('add_admin')) + '</button></div>' +
       '<div class="card"><h2>' + esc(u('contact')) + '</h2><div class="hint">' + esc(u('contact_hint')) + '</div>' +
         '<label>' + esc(u('zalo')) + '</label><input type="tel" id="cZalo">' +
@@ -568,7 +571,8 @@ function renderSettings() {
   $('#bBack').onclick = function () { renderList(); };
   $('#bOut').onclick = function () { call('logout', [S.token], function () { }); S.token = ''; store('lily_tok', null); renderLogin(); };
   $('#bPw').onclick = function () {
-    busy(true); call('changeMyPassword', [S.token, $('#pOld').value, $('#pNew').value], function () { busy(false); toast(u('updated')); $('#pOld').value = $('#pNew').value = ''; });
+    if (!pwOk($('#pNew').value, $('#pNew2').value)) return;
+    busy(true); call('changeMyPassword', [S.token, $('#pOld').value, $('#pNew').value], function () { busy(false); toast(u('updated')); $('#pOld').value = $('#pNew').value = $('#pNew2').value = ''; });
   };
   if (!isOwner) return;
   loadAdmins();
@@ -576,13 +580,20 @@ function renderSettings() {
     $('#cZalo').value = c.zalo; $('#cPhone').value = c.phone; $('#cFb').value = c.facebook; $('#cSeller').value = c.seller; $('#cAddr').value = c.address;
   });
   $('#bAddA').onclick = function () {
-    busy(true); call('ownerAddAdmin', [S.token, $('#aId').value, $('#aPw').value], function () { busy(false); toast(u('updated')); $('#aId').value = $('#aPw').value = ''; loadAdmins(); });
+    if (!pwOk($('#aPw').value, $('#aPw2').value)) return;
+    busy(true); call('ownerAddAdmin', [S.token, $('#aId').value, $('#aPw').value], function () { busy(false); toast(u('updated')); $('#aId').value = $('#aPw').value = $('#aPw2').value = ''; loadAdmins(); });
   };
   $('#bC').onclick = function () {
     busy(true); call('ownerSetContact', [S.token, { zalo: $('#cZalo').value, phone: $('#cPhone').value, facebook: $('#cFb').value, seller: $('#cSeller').value, address: $('#cAddr').value }],
       function () { busy(false); toast(u('updated')); });
   };
   $('#bBk').onclick = function () { busy(true); call('ownerBackup', [S.token], function (n) { busy(false); toast(u('backup_done') + n); }); };
+}
+/** 비밀번호 두 칸이 같은지, 8자 이상인지 화면에서 먼저 확인 (서버에서도 다시 검사함) */
+function pwOk(a, b) {
+  if ((a || '').length < 8) { toast(u('e').PW_FORMAT, true); return false; }
+  if (a !== b) { toast(u('e').PW_MATCH, true); return false; }
+  return true;
 }
 function loadAdmins() {
   call('ownerListAdmins', [S.token], function (list) {
@@ -610,8 +621,18 @@ document.addEventListener('click', function (e) {
     if (act === 'del') { if (!confirm(u('confirm_del'))) return; busy(true); return call('adminDeleteProduct', [S.token, id], function () { toast(u('deleted')); loadProducts(); }); }
   }
   if ((b = e.target.closest('[data-rp]'))) {
-    var pw = prompt(u('new_pw_prompt') + b.dataset.rp + ' (' + u('pw_rule') + ')'); if (!pw) return;
-    busy(true); call('ownerResetPassword', [S.token, b.dataset.rp, pw], function () { busy(false); toast(u('updated')); }); return;
+    var who = b.dataset.rp, box = $('#rpBox');
+    box.innerHTML = '<div class="card" style="margin-top:12px;background:#FFFCF7"><b>' + esc(u('new_pw_prompt') + who) + '</b>' +
+      '<input type="password" id="rp1" placeholder="' + esc(u('new_pw')) + '" style="margin-top:10px" autocomplete="new-password"><div class="hint">' + esc(u('pw_rule')) + '</div>' +
+      '<input type="password" id="rp2" placeholder="' + esc(u('new_pw2')) + '" style="margin-top:8px" autocomplete="new-password">' +
+      '<div class="row" style="margin-top:10px"><button class="btn" id="rpNo">' + esc(u('cancel')) + '</button><button class="btn pri" id="rpGo">' + esc(u('change')) + '</button></div></div>';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#rpNo').onclick = function () { box.innerHTML = ''; };
+    $('#rpGo').onclick = function () {
+      if (!pwOk($('#rp1').value, $('#rp2').value)) return;
+      busy(true); call('ownerResetPassword', [S.token, who, $('#rp1').value], function () { busy(false); box.innerHTML = ''; toast(u('updated')); });
+    };
+    return;
   }
   if ((b = e.target.closest('[data-ra]'))) {
     var on = b.dataset.on === '1';
