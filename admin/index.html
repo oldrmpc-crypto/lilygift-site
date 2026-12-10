@@ -118,7 +118,7 @@ td button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-rad
   <button id="btnMenu" style="display:none" aria-label="menu">☰</button>
 </div>
 <div class="page" id="app"></div>
-<div class="ver">v0.1.4</div>
+<div class="ver">v0.1.5</div>
 
 <script>window.LILY_API = 'https://script.google.com/macros/s/AKfycby_q_YvYREEQr0uDP72eUdALPN_U6bCLozJ3orvXuxx_2MX6UE_3XMdcPi8xPmgMHO-Ow/exec';</script>
 <script>/* LILY GIFT STUDIO — 정적 홈페이지용 연결 모듈
@@ -173,7 +173,7 @@ td button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-rad
 })();
 </script>
 <script>
-var APP_VERSION = '0.1.4';
+var APP_VERSION = '0.1.5';
 var SITE_URL = 'https://www.lilygift.vn/';
 var MAX_IMAGES = 6, MAX_EDGE = 1600, MAX_BYTES = 2 * 1024 * 1024;
 var CATS = ['tet', 'birthday', 'anniversary', 'corporate', 'custom'];
@@ -205,6 +205,8 @@ var U = {
     active: 'Đang hoạt động', revoked: 'Đã thu hồi', revoke: 'Thu hồi', restore: 'Khôi phục', reset_pw: 'Đặt lại MK',
     contact: 'Thông tin liên hệ (hiện trên website)', zalo: 'Số Zalo', phone: 'Số điện thoại', fb: 'Facebook (https://facebook.com/…)', seller: 'Thông tin người bán', address: 'Địa chỉ',
     contact_hint: 'Để trống nếu chưa xác nhận — website sẽ hiện “đang cập nhật”.',
+    kr_head: 'Khách Hàn Quốc (chỉ hiện ở trang tiếng Hàn)', kakao: 'Link KakaoTalk (https://open.kakao.com/…)', kr_name: 'Tên người phụ trách tại Hàn Quốc', krw_rate: 'Tỷ giá: 1 won = ? đồng (vd: 18.5)',
+    kr_hint: 'Chưa nhập tỷ giá thì giá tham khảo bằng won sẽ không hiện.',
     backup: 'Sao lưu dữ liệu', backup_btn: 'Tạo bản sao lưu ngay', backup_done: 'Đã sao lưu: ',
     new_pw_prompt: 'Đặt lại mật khẩu cho ', new_pw2: 'Nhập lại mật khẩu mới', cancel: 'Hủy', confirm_revoke: 'Thu hồi quyền của ',
     e: {
@@ -215,7 +217,7 @@ var U = {
       ID_EXISTS: 'Tên đăng nhập đã tồn tại.', CATEGORY: 'Vui lòng chọn danh mục.', NAME_VI: 'Vui lòng nhập tên sản phẩm (tiếng Việt).',
       PRICE: 'Giá bán không hợp lệ.', TOO_MANY_IMAGES: 'Tối đa 6 ảnh.', IMAGE_TYPE: 'Chỉ chấp nhận ảnh JPG, PNG, WEBP.',
       IMAGE_SIZE: 'Ảnh quá lớn (tối đa 2MB sau khi nén).', NOT_FOUND: 'Không tìm thấy dữ liệu.', NOT_SETUP: 'Hệ thống chưa được cài đặt.',
-      FB_URL: 'Địa chỉ Facebook phải bắt đầu bằng https://facebook.com/', NET: 'Lỗi kết nối. Vui lòng kiểm tra mạng và thử lại.'
+      FB_URL: 'Địa chỉ Facebook phải bắt đầu bằng https://facebook.com/', KAKAO_URL: 'Link KakaoTalk phải bắt đầu bằng https://open.kakao.com/ hoặc https://pf.kakao.com/', RATE: 'Tỷ giá không hợp lệ (vd: 18.5).', NET: 'Lỗi kết nối. Vui lòng kiểm tra mạng và thử lại.'
     }
   },
   ko: {
@@ -244,6 +246,8 @@ var U = {
     active: '사용 중', revoked: '권한 회수됨', revoke: '권한 회수', restore: '복구', reset_pw: '비번 재설정',
     contact: '연락처 (홈페이지 표시)', zalo: 'Zalo 번호', phone: '전화번호', fb: 'Facebook (https://facebook.com/…)', seller: '판매자 정보', address: '주소',
     contact_hint: '확정 전에는 비워 두세요 — 홈페이지에 “확정 후 안내”로 표시됩니다.',
+    kr_head: '한국 손님용 (한국어 화면에만 표시)', kakao: '카카오톡 링크 (https://open.kakao.com/…)', kr_name: '한국 담당자 표시 이름', krw_rate: '환율: 1원 = 몇 동 (예: 18.5)',
+    kr_hint: '환율을 넣지 않으면 원화 참고가가 표시되지 않습니다.',
     backup: '데이터 백업', backup_btn: '지금 백업 만들기', backup_done: '백업 완료: ',
     new_pw_prompt: '비밀번호 재설정: ', new_pw2: '새 비밀번호 확인', cancel: '취소', confirm_revoke: '권한을 회수할까요: ',
     e: {
@@ -254,7 +258,7 @@ var U = {
       ID_EXISTS: '이미 있는 아이디입니다.', CATEGORY: '카테고리를 선택하세요.', NAME_VI: '베트남어 상품명을 입력하세요.',
       PRICE: '가격이 올바르지 않습니다.', TOO_MANY_IMAGES: '사진은 최대 6장입니다.', IMAGE_TYPE: 'JPG, PNG, WEBP만 가능합니다.',
       IMAGE_SIZE: '사진이 너무 큽니다 (압축 후 2MB 이하).', NOT_FOUND: '데이터를 찾을 수 없습니다.', NOT_SETUP: '아직 설치되지 않았습니다.',
-      FB_URL: 'Facebook 주소는 https://facebook.com/ 으로 시작해야 합니다.', NET: '연결 오류입니다. 네트워크를 확인하고 다시 시도하세요.'
+      FB_URL: 'Facebook 주소는 https://facebook.com/ 으로 시작해야 합니다.', KAKAO_URL: '카카오톡 링크는 https://open.kakao.com/ 또는 https://pf.kakao.com/ 으로 시작해야 합니다.', RATE: '환율 숫자가 올바르지 않습니다. (예: 18.5)', NET: '연결 오류입니다. 네트워크를 확인하고 다시 시도하세요.'
     }
   }
 };
@@ -564,6 +568,10 @@ function renderSettings() {
         '<label>' + esc(u('fb')) + '</label><input type="url" id="cFb">' +
         '<label>' + esc(u('seller')) + '</label><textarea id="cSeller" style="min-height:70px"></textarea>' +
         '<label>' + esc(u('address')) + '</label><input type="text" id="cAddr">' +
+        '<h2 style="margin-top:22px">' + esc(u('kr_head')) + '</h2>' +
+        '<label>' + esc(u('kakao')) + '</label><input type="url" id="cKakao" autocapitalize="none">' +
+        '<label>' + esc(u('kr_name')) + '</label><input type="text" id="cKrName">' +
+        '<label>' + esc(u('krw_rate')) + '</label><input type="text" inputmode="decimal" id="cRate"><div class="hint">' + esc(u('kr_hint')) + '</div>' +
         '<button class="btn pri block" id="bC" style="margin-top:12px">' + esc(u('save')) + '</button></div>' +
       '<div class="card"><h2>' + esc(u('backup')) + '</h2><button class="btn block" id="bBk">' + esc(u('backup_btn')) + '</button></div>'
       : '');
@@ -578,13 +586,14 @@ function renderSettings() {
   loadAdmins();
   call('ownerGetContact', [S.token], function (c) {
     $('#cZalo').value = c.zalo; $('#cPhone').value = c.phone; $('#cFb').value = c.facebook; $('#cSeller').value = c.seller; $('#cAddr').value = c.address;
+    $('#cKakao').value = c.kakao || ''; $('#cKrName').value = c.krName || ''; $('#cRate').value = c.krwRate || '';
   });
   $('#bAddA').onclick = function () {
     if (!pwOk($('#aPw').value, $('#aPw2').value)) return;
     busy(true); call('ownerAddAdmin', [S.token, $('#aId').value, $('#aPw').value], function () { busy(false); toast(u('updated')); $('#aId').value = $('#aPw').value = $('#aPw2').value = ''; loadAdmins(); });
   };
   $('#bC').onclick = function () {
-    busy(true); call('ownerSetContact', [S.token, { zalo: $('#cZalo').value, phone: $('#cPhone').value, facebook: $('#cFb').value, seller: $('#cSeller').value, address: $('#cAddr').value }],
+    busy(true); call('ownerSetContact', [S.token, { zalo: $('#cZalo').value, phone: $('#cPhone').value, facebook: $('#cFb').value, seller: $('#cSeller').value, address: $('#cAddr').value, kakao: $('#cKakao').value.trim(), krName: $('#cKrName').value, krwRate: $('#cRate').value }],
       function () { busy(false); toast(u('updated')); });
   };
   $('#bBk').onclick = function () { busy(true); call('ownerBackup', [S.token], function (n) { busy(false); toast(u('backup_done') + n); }); };
