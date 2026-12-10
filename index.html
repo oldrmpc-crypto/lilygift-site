@@ -156,6 +156,16 @@ html[lang="ko"] .wrap-item h3{font-family:var(--sans);font-size:16px;font-weight
 .cbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
 .pending{font-size:12px;color:rgba(239,230,218,.6);margin-top:14px}
 
+/* 한국에서 보내기 (한국어 화면 전용) */
+html[lang="ko"] h1,html[lang="ko"] h2,html[lang="ko"] p,html[lang="ko"] li{word-break:keep-all}
+.krsend{background:var(--ivory-2)}
+.krsend .wraps{margin-top:8px}
+.krsend .krp{text-align:center;color:var(--mocha);font-size:14px;max-width:560px;margin:-10px auto 26px}
+.cbtn.kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+.krw{font-family:var(--sans);font-size:12.5px;color:var(--mocha);margin-top:2px}
+.info .krw{font-size:14px}
+.krstaff{font-size:12.5px;color:rgba(239,230,218,.7);margin-top:12px}
+
 /* 10. footer */
 footer{background:var(--ivory);border-top:1px solid var(--line);padding:44px 0 32px;text-align:center;font-size:12px;color:var(--mocha)}
 footer .flogo{font-family:var(--serif);font-size:20px;letter-spacing:.3em;color:var(--dark);padding-left:.3em}
@@ -261,7 +271,7 @@ html[lang="ko"] .info h1{font-family:var(--sans);font-weight:400;font-size:clamp
     <div class="flogo">LILY GIFT STUDIO</div>
     <div class="fslogan" id="fslogan"></div>
     <div class="finfo" id="finfo"></div>
-    <div class="ver">v0.1.4 · <a id="adminLink" class="admin-link" href="#" rel="nofollow">Quản lý</a></div>
+    <div class="ver">v0.1.5 · <a id="adminLink" class="admin-link" href="#" rel="nofollow">Quản lý</a></div>
   </div>
 </footer>
 
@@ -318,7 +328,7 @@ html[lang="ko"] .info h1{font-family:var(--sans);font-weight:400;font-size:clamp
 })();
 </script>
 <script>
-var APP_VERSION = '0.1.4';
+var APP_VERSION = '0.1.5';
 
 /* ---------- i18n ---------- */
 var T = {
@@ -360,11 +370,11 @@ var T = {
     sample_badge: 'Mẫu', sample_note: 'Sản phẩm mẫu để minh họa — hình ảnh minh họa, chưa phải sản phẩm đang bán.'
   },
   ko: {
-    announce: '<b>2027 설날 선물 컬렉션</b> 오픈 준비 중 · 소중한 분을 위한 선물',
+    announce: '<b>한국에서 베트남으로</b> 선물 보내기 · 베트남 전역 배송',
     nav_home: '홈', nav_shop: '컬렉션', nav_about: '브랜드 소개', nav_contact: '문의',
     loading: '불러오는 중…', err: '정보를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', retry: '다시 시도',
-    hero_eyebrow: 'Tết 2027', hero_title: '마음을 담은<br><em>설날</em> 선물',
-    hero_text: '한국 부티크 감성으로 고르고 정성껏 포장한 선물 — 따뜻하고 섬세하게 마음을 전합니다.',
+    hero_eyebrow: '한국에서 베트남으로', hero_title: '소중한 분께<br><em>마음</em>을 보내세요',
+    hero_text: '한국에서 주문하시면 릴리가 베트남 현지에서 정성껏 포장해 베트남 어디든 전해 드립니다.',
     hero_cta: '설날 선물 보기', hero_cta2: '전체 컬렉션',
     slogan: '모든 선물에 작은 사랑을 담다.',
     cat_eyebrow: 'Collections', cat_title: '어떤 날을 위한 선물인가요',
@@ -378,8 +388,9 @@ var T = {
     w3_t: '맞춤형 선물', w3_p: '예산과 상황에 맞춰 릴리와 함께 상품을 고릅니다.',
     wrap_note: '자세한 내용은 문의해 주세요.',
     contact_eyebrow: 'Contact', contact_title: '상담 문의',
-    contact_p: '메시지나 전화로 선물 상담을 받아보세요.',
-    zalo: 'Zalo 문의', call: '전화하기', fb: 'Facebook',
+    contact_p: '카카오톡이나 페이스북 메시지로 한국어 상담을 받아보세요.',
+    zalo: 'Zalo 문의', call: '전화하기', fb: 'Facebook', kakao: '카카오톡 문의', fb_msg: '페이스북 메시지',
+    kr_staff: '한국 담당',
     contact_pending: '연락처는 확정 후 안내됩니다.',
     seller_pending: '판매자 정보는 확정 후 안내됩니다.',
     all: '전체', shop_title: '선물 컬렉션',
@@ -388,12 +399,19 @@ var T = {
     back: '뒤로', desc: '상품 설명', items: '구성품', related: '함께 보면 좋은 선물',
     not_found: '상품을 찾을 수 없습니다.',
     photo: '장', admin_link: '관리자',
-    order_title: '주문 방법',
-    o1: '마음에 드는 선물을 골라 상품명과 함께 Zalo로 릴리에게 메시지를 보내 주세요.',
-    o2: '릴리가 재고, 배송 일정, 배송비를 확인해 드립니다.',
-    o3: '릴리가 보내드리는 VietQR 코드로 계좌이체해 주세요.',
-    o4: '입금이 확인되면 릴리가 정성껏 포장해 보내드립니다.',
-    o_note: '선물은 입금 확인 후 준비됩니다.',
+    order_title: '한국에서 주문하는 방법',
+    o1: '마음에 드는 선물을 골라 상품명과 함께 카카오톡으로 문의해 주세요.',
+    o2: '받는 분 성함, 베트남 주소, 연락처와 전하고 싶은 메시지를 알려 주세요.',
+    o3: '재고와 배송 일정, 배송비(지역별로 다름)를 확인해 드립니다.',
+    o4: '안내받은 한국 계좌로 원화로 입금해 주세요.',
+    o5: '입금이 확인되면 릴리가 포장해 베트남 전역으로 배송해 드립니다.',
+    o_note: '원화 금액은 환율에 따라 달라질 수 있으며, 최종 금액은 상담 때 확정됩니다.',
+    kr_eyebrow: 'From Korea', kr_title: '한국에서 보내는 선물',
+    kr_p: '베트남에 계신 가족, 친구, 거래처에 한국에서 간편하게 선물을 보내세요.',
+    k1_t: '베트남 전역 배송', k1_p: '호찌민, 하노이 등 베트남 어디든 받는 분께 직접 전해 드립니다.',
+    k2_t: '한국어 상담', k2_p: '카카오톡과 페이스북 메시지로 한국어로 편하게 문의하세요.',
+    k3_t: '원화 결제', k3_p: '한국 계좌로 원화 입금 — 해외 송금이 필요 없습니다.',
+    krw_about: '약', krw_unit: '원',
     sample_badge: '샘플', sample_note: '화면 확인용 샘플 상품입니다. 그림 이미지이며 실제 판매 상품이 아닙니다.'
   },
   en: {
@@ -457,6 +475,14 @@ function L(obj) { return (obj && (obj[state.lang] || obj.vi)) || ''; }
 function catName(id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c[state.lang] || c.vi : ''; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function price(n) { return new Intl.NumberFormat('vi-VN').format(n || 0) + ' ₫'; }
+/** 한국어 화면에서만 원화 참고가 (관리자가 넣은 환율 1원 = ?동 기준, 1,000원 단위 반올림) */
+function krw(n) {
+  var c = (state.data && state.data.contact) || {}, r = Number(c.krwRate);
+  if (state.lang !== 'ko' || !(r > 0) || !n) return '';
+  var w = Math.max(1000, Math.round(n / r / 1000) * 1000);
+  return '<div class="krw">' + esc(t('krw_about')) + ' ' + new Intl.NumberFormat('ko-KR').format(w) + esc(t('krw_unit')) + '</div>';
+}
+function isKo() { return state.lang === 'ko'; }
 function img(id, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w; }
 function imgFallback(el, id, w) { el.onerror = null; el.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + w; }
 function $(s) { return document.querySelector(s); }
@@ -526,7 +552,7 @@ function cardHTML(p) {
   return '<a class="card fade" href="#" data-go="detail" data-id="' + esc(p.id) + '">' +
     '<div class="img">' + im + (p.sample ? '<span class="badge sample">' + esc(t('sample_badge')) + '</span>' : p.soldOut ? '<span class="badge out">' + esc(t('sold_out')) + '</span>' : (p.category === 'tet' ? '<span class="badge">Tết 2027</span>' : '')) + '</div>' +
     '<div class="name">' + esc(L(p.name)) + '</div>' +
-    '<div class="price">' + price(p.price) + '</div>' +
+    '<div class="price">' + price(p.price) + '</div>' + krw(p.price) +
     '<div class="avail"><span class="dot' + (p.soldOut ? ' out' : '') + '"></span>' + esc(p.soldOut ? t('sold_out') : t('in_stock')) + '</div>' +
     '<span class="more">' + esc(t('detail')) + '</span></a>';
 }
@@ -537,6 +563,7 @@ function gridHTML(list) { return list.length ? '<div class="grid">' + list.map(c
 
 function contactButtons(cls) {
   var c = (state.data && state.data.contact) || {};
+  if (isKo()) return contactButtonsKo(cls, c);
   var zaloOn = !!c.zalo, telOn = !!c.phone;
   var zIcon = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   var pIcon = '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>';
@@ -548,8 +575,29 @@ function contactButtons(cls) {
   return h;
 }
 
+/** 한국 손님: 카카오톡 + 페이스북 메시지 */
+function contactButtonsKo(cls, c) {
+  var kIcon = '<svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9L6.5 20l3.6-2.4c.6.1 1.2.1 1.9.1 5 0 9-3.1 9-7s-4-7-9-6.7z"/></svg>';
+  var fIcon = '<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>';
+  var fbm = c.facebook ? c.facebook.replace(/^https:\/\/(www\.|m\.)?facebook\.com\//, 'https://m.me/') : '';
+  if (/profile\.php\?id=(\d+)/.test(c.facebook || '')) fbm = 'https://m.me/' + RegExp.$1;
+  var h = '<div class="' + cls + '">' +
+    '<a class="cbtn kakao" ' + (c.kakao ? 'href="' + esc(c.kakao) + '" target="_blank" rel="noopener"' : 'aria-disabled="true"') + '>' + kIcon + esc(t('kakao')) + '</a>' +
+    '<a class="cbtn" ' + (fbm ? 'href="' + esc(fbm) + '" target="_blank" rel="noopener"' : 'aria-disabled="true"') + '>' + fIcon + esc(t('fb_msg')) + '</a>' +
+    '</div>';
+  if (!c.kakao) h += '<div class="pending">' + esc(t('contact_pending')) + '</div>';
+  return h;
+}
+
 function orderGuide() {
   var c = (state.data && state.data.contact) || {};
+  if (isKo()) {
+    var k1 = esc(t('o1'));
+    if (c.kakao) k1 = k1.replace('카카오톡', '<a href="' + esc(c.kakao) + '" target="_blank" rel="noopener">카카오톡</a>');
+    return '<div class="order"><h4>' + esc(t('order_title')) + '</h4><ol>' +
+      '<li>' + k1 + '</li>' + ['o2', 'o3', 'o4', 'o5'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') +
+      '</ol><div class="onote">' + esc(t('o_note')) + '</div></div>';
+  }
   var s1 = esc(t('o1'));
   if (c.zalo) s1 = s1.replace('Zalo', '<a href="https://zalo.me/' + esc(c.zalo) + '" target="_blank" rel="noopener">Zalo</a>');
   return '<div class="order"><h4>' + esc(t('order_title')) + '</h4><ol>' +
@@ -607,13 +655,26 @@ function viewHome() {
     '</div><div class="note">' + esc(t('wrap_note')) + '</div>' +
   '</div></section>' +
 
+  (isKo() ? krSection() : '') +
   contactSection();
 }
 function wrapItem(icon, k) { return '<div class="wrap-item">' + icon + '<h3>' + esc(t(k + '_t')) + '</h3><p>' + esc(t(k + '_p')) + '</p></div>'; }
+function krSection() {
+  var truck = '<svg viewBox="0 0 40 40"><path d="M5 12h19v15H5zM24 17h6l5 5v5H24z"/><circle cx="11" cy="29" r="3"/><circle cx="29" cy="29" r="3"/></svg>';
+  var chat = '<svg viewBox="0 0 40 40"><path d="M20 8C12 8 6 13 6 19c0 4 2.7 7.4 6.8 9.3L11.5 33l5.8-3.8c.9.1 1.8.2 2.7.2 8 0 14-5 14-11S28 8 20 8z"/></svg>';
+  var won = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><path d="M13 15l3 11 4-9 4 9 3-11M12 19h16M12 22h16"/></svg>';
+  return '<section class="sec krsend" id="krsend"><div class="wrap">' +
+    '<div class="sec-head"><div class="eyebrow">' + esc(t('kr_eyebrow')) + '</div><h2 class="h-sec">' + esc(t('kr_title')) + '</h2><div class="divider"></div></div>' +
+    '<p class="krp">' + esc(t('kr_p')) + '</p>' +
+    '<div class="wraps">' + wrapItem(truck, 'k1') + wrapItem(chat, 'k2') + wrapItem(won, 'k3') + '</div>' +
+  '</div></section>';
+}
 function contactSection() {
+  var c = (state.data && state.data.contact) || {};
   return '<section class="sec contact" id="contact"><div class="wrap">' +
     '<div class="eyebrow">' + esc(t('contact_eyebrow')) + '</div><h2 class="h-sec">' + esc(t('contact_title')) + '</h2>' +
-    '<p>' + esc(t('contact_p')) + '</p>' + contactButtons('contact-btns') + orderGuide() +
+    '<p>' + esc(t('contact_p')) + '</p>' + contactButtons('contact-btns') +
+    (isKo() && c.krName ? '<div class="krstaff">' + esc(t('kr_staff')) + ' · ' + esc(c.krName) + '</div>' : '') + orderGuide() +
   '</div></section>';
 }
 function heroSVG() {
@@ -665,7 +726,7 @@ function viewDetail() {
       '<div class="info">' +
         '<div class="cat-l">' + esc(catName(p.category)) + '</div>' +
         '<h1>' + esc(L(p.name)) + '</h1>' +
-        '<div class="price">' + price(p.price) + '</div>' +
+        '<div class="price">' + price(p.price) + '</div>' + krw(p.price) +
         '<div class="avail"><span class="dot' + (p.soldOut ? ' out' : '') + '"></span>' + esc(p.soldOut ? t('sold_out') : t('in_stock')) + '</div>' +
         (p.sample ? '<div class="sample-note">' + esc(t('sample_note')) + '</div>' : '') +
         (L(p.desc) ? '<div class="block"><h4>' + esc(t('desc')) + '</h4><p>' + esc(L(p.desc)) + '</p></div>' : '') +
@@ -705,6 +766,7 @@ function renderChrome() {
   var links = [];
   if (c.zalo) links.push('<a href="https://zalo.me/' + esc(c.zalo) + '" target="_blank" rel="noopener">Zalo</a>');
   if (c.phone) links.push('<a href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a>');
+  if (isKo() && c.kakao) links.push('<a href="' + esc(c.kakao) + '" target="_blank" rel="noopener">KakaoTalk</a>');
   if (c.facebook) links.push('<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a>');
   if (links.length) info.push(links.join(' · '));
   info.push('lilygift.vn');
@@ -739,6 +801,7 @@ document.addEventListener('click', function (e) {
 (function init() {
   var saved = 'vi';
   try { saved = localStorage.getItem('lily_lang') || 'vi'; } catch (e) { }
+  if (/^\/ko(\/|$)/.test(location.pathname)) saved = 'ko'; // 한국 홍보용 주소 www.lilygift.vn/ko
   setLang(saved, true);
   renderChrome();
   if (hasGS && google.script.url) {
