@@ -110,6 +110,8 @@ html[lang="ko"] .btn{letter-spacing:.08em}
 .badge{position:absolute;top:10px;left:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;background:rgba(250,247,242,.94);color:var(--mocha);font-weight:500}
 html[lang="ko"] .badge{letter-spacing:.04em}
 .badge.out{background:var(--dark);color:#fff}
+.badge.sample{background:var(--gold);color:#fff}
+.sample-note{margin-top:10px;font-size:12.5px;color:var(--mocha);background:var(--rose-soft);padding:8px 12px;border-left:2px solid var(--gold)}
 .card .name{font-size:14px;font-weight:400;margin-top:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
 .card .price{font-family:var(--serif);font-size:19px;font-weight:500;margin-top:4px;color:var(--dark)}
 .avail{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mocha);margin-top:2px}
@@ -259,7 +261,7 @@ html[lang="ko"] .info h1{font-family:var(--sans);font-weight:400;font-size:clamp
     <div class="flogo">LILY GIFT STUDIO</div>
     <div class="fslogan" id="fslogan"></div>
     <div class="finfo" id="finfo"></div>
-    <div class="ver">v0.1.3 · <a id="adminLink" class="admin-link" href="#" rel="nofollow">Quản lý</a></div>
+    <div class="ver">v0.1.4 · <a id="adminLink" class="admin-link" href="#" rel="nofollow">Quản lý</a></div>
   </div>
 </footer>
 
@@ -316,7 +318,7 @@ html[lang="ko"] .info h1{font-family:var(--sans);font-weight:400;font-size:clamp
 })();
 </script>
 <script>
-var APP_VERSION = '0.1.3';
+var APP_VERSION = '0.1.4';
 
 /* ---------- i18n ---------- */
 var T = {
@@ -354,7 +356,8 @@ var T = {
     o2: 'Lily xác nhận tình trạng hàng, thời gian và phí giao hàng.',
     o3: 'Thanh toán bằng chuyển khoản qua mã VietQR Lily gửi.',
     o4: 'Sau khi xác nhận đã nhận tiền, Lily gói quà và giao đến bạn.',
-    o_note: 'Quà được chuẩn bị sau khi thanh toán được xác nhận.'
+    o_note: 'Quà được chuẩn bị sau khi thanh toán được xác nhận.',
+    sample_badge: 'Mẫu', sample_note: 'Sản phẩm mẫu để minh họa — hình ảnh minh họa, chưa phải sản phẩm đang bán.'
   },
   ko: {
     announce: '<b>2027 설날 선물 컬렉션</b> 오픈 준비 중 · 소중한 분을 위한 선물',
@@ -390,7 +393,8 @@ var T = {
     o2: '릴리가 재고, 배송 일정, 배송비를 확인해 드립니다.',
     o3: '릴리가 보내드리는 VietQR 코드로 계좌이체해 주세요.',
     o4: '입금이 확인되면 릴리가 정성껏 포장해 보내드립니다.',
-    o_note: '선물은 입금 확인 후 준비됩니다.'
+    o_note: '선물은 입금 확인 후 준비됩니다.',
+    sample_badge: '샘플', sample_note: '화면 확인용 샘플 상품입니다. 그림 이미지이며 실제 판매 상품이 아닙니다.'
   },
   en: {
     announce: '<b>Tết 2027 Gift Collection</b> coming soon · Thoughtful gifts for the ones you love',
@@ -426,7 +430,8 @@ var T = {
     o2: 'Lily confirms availability, delivery time and shipping fee.',
     o3: 'Pay by bank transfer using the VietQR code Lily sends you.',
     o4: 'Once payment is confirmed, Lily wraps and delivers your gift.',
-    o_note: 'Gifts are prepared after payment is confirmed.'
+    o_note: 'Gifts are prepared after payment is confirmed.',
+    sample_badge: 'Sample', sample_note: 'Sample product for illustration only — not currently for sale.'
   }
 };
 var CATS = [
@@ -519,7 +524,7 @@ function cardHTML(p) {
     ? '<img loading="lazy" decoding="async" alt="' + esc(L(p.name)) + '" src="' + img(cover, 600) + '" onerror="imgFallback(this,\'' + esc(cover) + '\',600)">'
     : '<div class="noimg">' + GIFT_SVG + '</div>';
   return '<a class="card fade" href="#" data-go="detail" data-id="' + esc(p.id) + '">' +
-    '<div class="img">' + im + (p.soldOut ? '<span class="badge out">' + esc(t('sold_out')) + '</span>' : (p.category === 'tet' ? '<span class="badge">Tết 2027</span>' : '')) + '</div>' +
+    '<div class="img">' + im + (p.sample ? '<span class="badge sample">' + esc(t('sample_badge')) + '</span>' : p.soldOut ? '<span class="badge out">' + esc(t('sold_out')) + '</span>' : (p.category === 'tet' ? '<span class="badge">Tết 2027</span>' : '')) + '</div>' +
     '<div class="name">' + esc(L(p.name)) + '</div>' +
     '<div class="price">' + price(p.price) + '</div>' +
     '<div class="avail"><span class="dot' + (p.soldOut ? ' out' : '') + '"></span>' + esc(p.soldOut ? t('sold_out') : t('in_stock')) + '</div>' +
@@ -555,7 +560,7 @@ function orderGuide() {
 /* ---------- views ---------- */
 function viewHome() {
   var ps = state.data.products;
-  var tetCover = ps.filter(function (p) { return p.category === 'tet' && p.images.length; })[0];
+  var tetCover = ps.filter(function (p) { return p.category === 'tet' && p.images.length && !p.sample; })[0]; // 샘플은 배너에 쓰지 않음
   var feat = ps.filter(function (p) { return p.featured; });
   if (!feat.length) feat = ps.slice(0, 8);
   feat = feat.slice(0, 8);
@@ -662,6 +667,7 @@ function viewDetail() {
         '<h1>' + esc(L(p.name)) + '</h1>' +
         '<div class="price">' + price(p.price) + '</div>' +
         '<div class="avail"><span class="dot' + (p.soldOut ? ' out' : '') + '"></span>' + esc(p.soldOut ? t('sold_out') : t('in_stock')) + '</div>' +
+        (p.sample ? '<div class="sample-note">' + esc(t('sample_note')) + '</div>' : '') +
         (L(p.desc) ? '<div class="block"><h4>' + esc(t('desc')) + '</h4><p>' + esc(L(p.desc)) + '</p></div>' : '') +
         (items.length ? '<div class="block"><h4>' + esc(t('items')) + '</h4><ul>' + items.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
         '<div class="block">' + contactButtons('act') + orderGuide() + '</div>' +
