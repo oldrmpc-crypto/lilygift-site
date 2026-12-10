@@ -162,6 +162,20 @@ footer .finfo{margin-top:18px;line-height:1.9}
 footer .ver{margin-top:16px;font-size:10.5px;opacity:.6;letter-spacing:.08em}
 footer .admin-link{display:inline-block;padding:12px 6px;margin:-12px 0;text-decoration:underline;text-underline-offset:3px}
 
+/* order guide */
+.order{margin-top:22px;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.55);padding:18px 18px 14px}
+.order h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:10px}
+html[lang="ko"] .order h4{letter-spacing:.08em}
+.order ol{list-style:none;counter-reset:o;margin:0;padding:0}
+.order li{counter-increment:o;position:relative;padding:6px 0 6px 34px;font-size:13.5px;color:var(--mocha);line-height:1.55}
+.order li:before{content:counter(o);position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:11.5px;display:flex;align-items:center;justify-content:center;font-weight:500}
+.order li a{color:var(--dark);text-decoration:underline;text-underline-offset:3px}
+.order .onote{font-size:12px;color:var(--mocha);margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.contact .order{max-width:520px;margin:30px auto 0;background:rgba(255,255,255,.04);border-color:rgba(239,230,218,.2)}
+.contact .order li,.contact .order .onote{color:rgba(239,230,218,.8)}
+.contact .order li a{color:#FBF1E0}
+.contact .order .onote{border-top-color:rgba(239,230,218,.2)}
+
 /* list page */
 .page-head{padding:44px 0 20px;text-align:center}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 22px;margin:0 -20px;justify-content:center}
@@ -193,8 +207,8 @@ html[lang="ko"] .info h1{font-family:var(--sans);font-weight:400;font-size:clamp
 .info .block h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:8px}
 .info .block p{color:var(--mocha);white-space:pre-line}
 .info ul{list-style:none;color:var(--mocha)}
-.info li{padding:6px 0 6px 18px;position:relative;border-bottom:1px dashed var(--line)}
-.info li:before{content:"";position:absolute;left:2px;top:15px;width:6px;height:1px;background:var(--gold)}
+.info ul li{padding:6px 0 6px 18px;position:relative;border-bottom:1px dashed var(--line)}
+.info ul li:before{content:"";position:absolute;left:2px;top:15px;width:6px;height:1px;background:var(--gold)}
 .info .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .info .act .cbtn{min-width:0;color:var(--dark);border-color:var(--dark)}
 .info .act .cbtn.zalo{color:#fff;border-color:var(--gold)}
@@ -245,7 +259,7 @@ html[lang="ko"] .info h1{font-family:var(--sans);font-weight:400;font-size:clamp
     <div class="flogo">LILY GIFT STUDIO</div>
     <div class="fslogan" id="fslogan"></div>
     <div class="finfo" id="finfo"></div>
-    <div class="ver">v0.1.2 · <a id="adminLink" class="admin-link" href="#" rel="nofollow">Quản lý</a></div>
+    <div class="ver">v0.1.3 · <a id="adminLink" class="admin-link" href="#" rel="nofollow">Quản lý</a></div>
   </div>
 </footer>
 
@@ -302,7 +316,7 @@ html[lang="ko"] .info h1{font-family:var(--sans);font-weight:400;font-size:clamp
 })();
 </script>
 <script>
-var APP_VERSION = '0.1.2';
+var APP_VERSION = '0.1.3';
 
 /* ---------- i18n ---------- */
 var T = {
@@ -334,7 +348,13 @@ var T = {
     empty_t: 'Đang chuẩn bị', empty_p: 'Bộ sưu tập đang được chuẩn bị và sẽ sớm ra mắt.',
     back: 'Quay lại', desc: 'Mô tả', items: 'Thành phần hộp quà', related: 'Có thể bạn sẽ thích',
     not_found: 'Không tìm thấy sản phẩm này.',
-    photo: 'ảnh', admin_link: 'Quản lý'
+    photo: 'ảnh', admin_link: 'Quản lý',
+    order_title: 'Cách đặt quà',
+    o1: 'Chọn món quà bạn thích và nhắn Zalo cho Lily kèm tên sản phẩm.',
+    o2: 'Lily xác nhận tình trạng hàng, thời gian và phí giao hàng.',
+    o3: 'Thanh toán bằng chuyển khoản qua mã VietQR Lily gửi.',
+    o4: 'Sau khi xác nhận đã nhận tiền, Lily gói quà và giao đến bạn.',
+    o_note: 'Quà được chuẩn bị sau khi thanh toán được xác nhận.'
   },
   ko: {
     announce: '<b>2027 설날 선물 컬렉션</b> 오픈 준비 중 · 소중한 분을 위한 선물',
@@ -364,7 +384,13 @@ var T = {
     empty_t: '준비 중', empty_p: '컬렉션을 준비하고 있습니다. 곧 만나요.',
     back: '뒤로', desc: '상품 설명', items: '구성품', related: '함께 보면 좋은 선물',
     not_found: '상품을 찾을 수 없습니다.',
-    photo: '장', admin_link: '관리자'
+    photo: '장', admin_link: '관리자',
+    order_title: '주문 방법',
+    o1: '마음에 드는 선물을 골라 상품명과 함께 Zalo로 릴리에게 메시지를 보내 주세요.',
+    o2: '릴리가 재고, 배송 일정, 배송비를 확인해 드립니다.',
+    o3: '릴리가 보내드리는 VietQR 코드로 계좌이체해 주세요.',
+    o4: '입금이 확인되면 릴리가 정성껏 포장해 보내드립니다.',
+    o_note: '선물은 입금 확인 후 준비됩니다.'
   },
   en: {
     announce: '<b>Tết 2027 Gift Collection</b> coming soon · Thoughtful gifts for the ones you love',
@@ -394,7 +420,13 @@ var T = {
     empty_t: 'Coming soon', empty_p: 'Our collection is being prepared and will launch soon.',
     back: 'Back', desc: 'Description', items: "What's inside", related: 'You may also like',
     not_found: 'Product not found.',
-    photo: 'photos', admin_link: 'Admin'
+    photo: 'photos', admin_link: 'Admin',
+    order_title: 'How to order',
+    o1: 'Choose a gift and message Lily on Zalo with the product name.',
+    o2: 'Lily confirms availability, delivery time and shipping fee.',
+    o3: 'Pay by bank transfer using the VietQR code Lily sends you.',
+    o4: 'Once payment is confirmed, Lily wraps and delivers your gift.',
+    o_note: 'Gifts are prepared after payment is confirmed.'
   }
 };
 var CATS = [
@@ -458,12 +490,22 @@ function applyLocation(p) {
 }
 
 /* ---------- data ---------- */
+var CACHE_KEY = 'lily_catalog_v1';
+/** 저장된 상품 목록을 먼저 보여주고, 서버에서 새 목록을 받아 바꾼다 */
 function load() {
-  $('#app').innerHTML = '<div class="loading"><div class="spin"></div><span>' + esc(t('loading')) + '</span></div>';
-  if (!hasGS) { showError(); return; }
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { cached = null; }
+  if (cached && cached.products) { state.data = cached; render(); }
+  else $('#app').innerHTML = '<div class="loading"><div class="spin"></div><span>' + esc(t('loading')) + '</span></div>';
+  if (!hasGS) { if (!cached) showError(); return; }
   google.script.run
-    .withSuccessHandler(function (d) { state.data = d; render(); })
-    .withFailureHandler(showError)
+    .withSuccessHandler(function (d) {
+      var changed = JSON.stringify(d) !== JSON.stringify(cached);
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) { }
+      state.data = d;
+      if (changed) { var y = window.scrollY; render(); window.scrollTo(0, y); }
+    })
+    .withFailureHandler(function () { if (!cached) showError(); })
     .getPublicCatalog();
 }
 function showError() {
@@ -499,6 +541,15 @@ function contactButtons(cls) {
     '</div>';
   if (!zaloOn && !telOn) h += '<div class="pending">' + esc(t('contact_pending')) + '</div>';
   return h;
+}
+
+function orderGuide() {
+  var c = (state.data && state.data.contact) || {};
+  var s1 = esc(t('o1'));
+  if (c.zalo) s1 = s1.replace('Zalo', '<a href="https://zalo.me/' + esc(c.zalo) + '" target="_blank" rel="noopener">Zalo</a>');
+  return '<div class="order"><h4>' + esc(t('order_title')) + '</h4><ol>' +
+    '<li>' + s1 + '</li><li>' + esc(t('o2')) + '</li><li>' + esc(t('o3')) + '</li><li>' + esc(t('o4')) + '</li>' +
+    '</ol><div class="onote">' + esc(t('o_note')) + '</div></div>';
 }
 
 /* ---------- views ---------- */
@@ -557,7 +608,7 @@ function wrapItem(icon, k) { return '<div class="wrap-item">' + icon + '<h3>' + 
 function contactSection() {
   return '<section class="sec contact" id="contact"><div class="wrap">' +
     '<div class="eyebrow">' + esc(t('contact_eyebrow')) + '</div><h2 class="h-sec">' + esc(t('contact_title')) + '</h2>' +
-    '<p>' + esc(t('contact_p')) + '</p>' + contactButtons('contact-btns') +
+    '<p>' + esc(t('contact_p')) + '</p>' + contactButtons('contact-btns') + orderGuide() +
   '</div></section>';
 }
 function heroSVG() {
@@ -613,7 +664,7 @@ function viewDetail() {
         '<div class="avail"><span class="dot' + (p.soldOut ? ' out' : '') + '"></span>' + esc(p.soldOut ? t('sold_out') : t('in_stock')) + '</div>' +
         (L(p.desc) ? '<div class="block"><h4>' + esc(t('desc')) + '</h4><p>' + esc(L(p.desc)) + '</p></div>' : '') +
         (items.length ? '<div class="block"><h4>' + esc(t('items')) + '</h4><ul>' + items.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
-        '<div class="block">' + contactButtons('act') + '</div>' +
+        '<div class="block">' + contactButtons('act') + orderGuide() + '</div>' +
       '</div>' +
     '</div></div>' +
     (rel.length ? '<section class="sec-rel"><div class="wrap"><div class="sec-head"><h2 class="h-sec">' + esc(t('related')) + '</h2><div class="divider"></div></div>' + gridHTML(rel) + '</div></section>' : '');
