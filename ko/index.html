@@ -769,7 +769,7 @@ function renderChrome() {
   if (isKo() && c.kakao) links.push('<a href="' + esc(c.kakao) + '" target="_blank" rel="noopener">KakaoTalk</a>');
   if (c.facebook) links.push('<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">Facebook</a>');
   if (links.length) info.push(links.join(' · '));
-  info.push('lilygift.vn');
+  info.push('lilygiftvn.com');
   $('#finfo').innerHTML = info.join('<br>');
 }
 function render() {
@@ -801,7 +801,7 @@ document.addEventListener('click', function (e) {
 (function init() {
   var saved = 'vi';
   try { saved = localStorage.getItem('lily_lang') || 'vi'; } catch (e) { }
-  if (/^\/ko(\/|$)/.test(location.pathname)) saved = 'ko'; // 한국 홍보용 주소 www.lilygift.vn/ko
+  if (/^\/ko(\/|$)/.test(location.pathname)) saved = 'ko'; // 한국 홍보용 주소 www.lilygiftvn.com/ko
   setLang(saved, true);
   renderChrome();
   if (hasGS && google.script.url) {
